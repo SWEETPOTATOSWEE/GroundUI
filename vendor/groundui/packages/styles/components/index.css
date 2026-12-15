@@ -1,0 +1,349 @@
+/* ------------------------------------------------------------------------------------------------
+ * Component Styles
+ * ------------------------------------------------------------------------------------------------
+ * CRITICAL: Import order matters for CSS specificity and style overrides.
+ *
+ * General Rule: Shared/primitive components MUST be imported FIRST, before components that use them.
+ * This ensures that parent component styles can properly override shared component defaults.
+ *
+ * Organization: Components are grouped by their Storybook categories (Components/Category/Name)
+ * to maintain consistency between documentation and implementation.
+ * ------------------------------------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------------------------------------
+ * Shared Components - MUST Import FIRST
+ * ------------------------------------------------------------------------------------------------
+ * These are used by multiple components and must be imported early to allow proper overrides.
+ * ------------------------------------------------------------------------------------------------ */
+@import "./close-button.css";
+@import "./description.css";
+@import "./error-message.css";
+@import "./field-error.css";
+@import "./label.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Navigation
+ * ------------------------------------------------------------------------------------------------ */
+@import "./accordion.css";
+@import "./breadcrumbs.css";
+@import "./disclosure-group.css";
+@import "./disclosure.css";
+@import "./link.css";
+@import "./pagination.css";
+@import "./tabs.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Buttons
+ * ------------------------------------------------------------------------------------------------ */
+@import "./button.css";
+@import "./button-group.css";
+@import "./toggle-button.css";
+@import "./toggle-button-group.css";
+@import "./toolbar.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Collections
+ * ------------------------------------------------------------------------------------------------ */
+@import "./dropdown.css";
+@import "./list-box-item.css";
+@import "./list-box-section.css";
+@import "./list-box.css";
+@import "./menu-item.css";
+@import "./menu-section.css";
+@import "./menu.css";
+@import "./tag-group.css";
+@import "./tag.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Colors
+ * ------------------------------------------------------------------------------------------------ */
+@import "./color-area.css";
+@import "./color-picker.css";
+@import "./color-slider.css";
+@import "./color-swatch.css";
+@import "./color-swatch-picker.css";
+@import "./color-input-group.css";
+@import "./color-field.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Controls
+ * ------------------------------------------------------------------------------------------------ */
+@import "./slider.css";
+@import "./switch.css";
+@import "./switch-group.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * DataDisplay
+ * ------------------------------------------------------------------------------------------------ */
+@import "./badge.css";
+@import "./chip.css";
+@import "./table.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Feedback
+ * ------------------------------------------------------------------------------------------------ */
+@import "./alert.css";
+@import "./empty-state.css";
+@import "./skeleton.css";
+@import "./meter.css";
+@import "./progress-bar.css";
+@import "./progress-circle.css";
+@import "./spinner.css";
+@import "./toast.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Forms
+ * ------------------------------------------------------------------------------------------------ */
+@import "./checkbox-group.css";
+@import "./checkbox.css";
+@import "./fieldset.css";
+@import "./input-otp.css";
+@import "./input.css";
+@import "./input-group.css";
+@import "./number-field.css";
+@import "./radio-group.css";
+@import "./radio.css";
+@import "./textfield.css";
+@import "./search-field.css";
+@import "./textarea.css";
+
+/* ------------------------------------------------------------------------------------------------
+* Date & Time
+* ------------------------------------------------------------------------------------------------ */
+@import "./calendar.css";
+@import "./range-calendar.css";
+@import "./calendar-year-picker.css";
+@import "./date-field.css";
+@import "./time-field.css";
+@import "./time-picker.css";
+@import "./date-input-group.css";
+@import "./date-picker.css";
+@import "./date-range-picker.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Layout
+ * ------------------------------------------------------------------------------------------------ */
+@import "./card.css";
+@import "./header.css";
+@import "./separator.css";
+@import "./surface.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Media
+ * ------------------------------------------------------------------------------------------------ */
+@import "./avatar.css";
+@import "./avatar-group.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Overlays
+ * ------------------------------------------------------------------------------------------------ */
+@import "./alert-dialog.css";
+@import "./drawer.css";
+@import "./modal.css";
+@import "./popover.css";
+@import "./tooltip.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Pickers
+ * ------------------------------------------------------------------------------------------------ */
+@import "./select.css";
+@import "./autocomplete.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Typography
+ * ------------------------------------------------------------------------------------------------ */
+@import "./kbd.css";
+@import "./typography.css";
+
+/* ------------------------------------------------------------------------------------------------
+ * Utilities
+ * ------------------------------------------------------------------------------------------------ */
+@import "./scroll-shadow.css";
+
+/* Popup panels opt into the shared glass or liquid-glass surface through className="glass-surface" or "liquid-glass-surface". */
+:is(
+  .popover,
+  .dropdown__popover,
+  .select__popover,
+  .autocomplete__popover,
+  .date-picker__popover,
+  .date-range-picker__popover,
+  .time-picker__popover,
+  .color-picker__popover,
+  .tooltip,
+  .modal__dialog,
+  .drawer__dialog,
+  .alert-dialog__dialog,
+  .toast
+).glass-surface {
+  background-color: transparent;
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--glass-shadow);
+  --popup-item-hover-color: var(--glass-popup-item-hover);
+}
+
+:is(
+  .popover,
+  .dropdown__popover,
+  .select__popover,
+  .autocomplete__popover,
+  .date-picker__popover,
+  .date-range-picker__popover,
+  .time-picker__popover,
+  .color-picker__popover,
+  .tooltip,
+  .modal__dialog,
+  .drawer__dialog,
+  .alert-dialog__dialog,
+  .toast
+).liquid-glass-surface {
+  background-color: var(--liquid-glass-background);
+  --popup-item-hover-color: var(--liquid-glass-popup-item-hover);
+}
+
+:is(
+  .popover,
+  .dropdown__popover,
+  .select__popover,
+  .autocomplete__popover,
+  .date-picker__popover,
+  .date-range-picker__popover,
+  .time-picker__popover,
+  .color-picker__popover,
+  .modal__dialog,
+  .drawer__dialog,
+  .alert-dialog__dialog
+):not(.glass-surface):not(.liquid-glass-surface) {
+  --popup-item-hover-color: var(--popup-item-hover);
+}
+
+:is(
+  .popover,
+  .dropdown__popover,
+  .select__popover,
+  .autocomplete__popover,
+  .date-picker__popover,
+  .date-range-picker__popover,
+  .time-picker__popover,
+  .color-picker__popover
+):not(.glass-surface):not(.liquid-glass-surface):not([data-trigger-variant="ghost"]) {
+  border: var(--border-width-field, 1px) solid var(--field-border, var(--border));
+}
+
+/* Popups opened from secondary-variant triggers inherit the secondary surface background
+   unless they explicitly opt into glass or liquid-glass. */
+:is(
+  .popover,
+  .dropdown__popover,
+  .select__popover,
+  .autocomplete__popover,
+  .date-picker__popover,
+  .date-range-picker__popover,
+  .time-picker__popover,
+  .color-picker__popover
+):is(
+  [data-trigger-variant="secondary"],
+  .select__popover--secondary,
+  .autocomplete__popover--secondary,
+  .date-picker__popover--secondary,
+  .date-range-picker__popover--secondary,
+  .time-picker__popover--secondary
+):not(.glass-surface):not(.liquid-glass-surface) {
+  background-color: var(--default);
+
+  & [data-slot="popover-overlay-arrow"] {
+    fill: var(--default);
+  }
+}
+
+:is(
+  .select__popover,
+  .autocomplete__popover
+) {
+  min-width: max(calc(var(--trigger-width, 0px) + 1.5rem), 13.5rem);
+}
+
+/* Keep glass decoration outside the scroll box, inside the surface border box.
+   Motion owns Select clipping only while its reveal mask is moving. */
+:is(
+  .popover,
+  .dropdown__popover,
+  .autocomplete__popover,
+  .date-picker__popover,
+  .date-range-picker__popover,
+  .time-picker__popover,
+  .color-picker__popover
+):is(.glass-surface, .liquid-glass-surface) {
+  overflow: visible;
+  padding: 0;
+}
+
+:is(
+  .modal__dialog,
+  .alert-dialog__dialog,
+  .drawer__dialog
+):is(.glass-surface, .liquid-glass-surface) {
+  overflow: visible;
+}
+
+.select__popover:is(.glass-surface, .liquid-glass-surface) {
+  padding: 0;
+}
+
+:is(.select__popover, .autocomplete__popover):is(.glass-surface, .liquid-glass-surface) {
+  --glass-popup-padding: var(--shape-inset-select-popup);
+}
+
+/* Ghost surfaces are distinct from bordered field surfaces. */
+.ghost-field {
+  border: 1px solid transparent;
+  background-color: transparent;
+
+  @media (hover: hover) {
+    &:is(:hover, [data-hovered="true"]):not(:focus):not(:focus-within):not([data-focused="true"]):not([data-focus-within="true"]) { background-color: var(--default); }
+  }
+
+  &:is(:focus-visible, [data-focus-visible="true"], :is(:focus-within, [data-focus-within="true"]):not(button, [role="button"])):not([aria-expanded="true"]):not([data-open="true"]):not(:has([aria-expanded="true"], [data-open="true"])) {
+    @apply focus-outline;
+  }
+}
+
+:is(.popover, .dropdown__popover, .select__popover, .autocomplete__popover,
+  .date-picker__popover, .date-range-picker__popover, .time-picker__popover, .color-picker__popover
+)[data-trigger-variant="ghost"]:not(.glass-surface):not(.liquid-glass-surface) {
+  border: 1px solid var(--border);
+}
+
+:is(.date-picker__popover, .date-range-picker__popover, .time-picker__popover):is(.glass-surface, .liquid-glass-surface) {
+  --glass-popup-padding: 0.75rem;
+}
+
+.color-picker__popover:is(.glass-surface, .liquid-glass-surface) {
+  --glass-popup-padding: 1rem;
+  --glass-popup-padding-bottom: 1rem;
+}
+
+.color-picker__popover:is(.glass-surface, .liquid-glass-surface) [data-slot="glass-popover-scroll"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+:is(.glass-surface, .liquid-glass-surface) > [data-slot="glass-popover-scroll"],
+:is(.glass-surface, .liquid-glass-surface) > [data-slot="droplet-content"] > [data-slot="glass-popover-scroll"] {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  max-height: inherit;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--glass-popup-padding, 0);
+  padding-bottom: var(--glass-popup-padding-bottom, var(--glass-popup-padding, 0));
+}
+
+:is(.glass-surface, .liquid-glass-surface) > [data-slot="droplet-content"] > [data-slot="glass-popover-scroll"] {
+  flex: 1 1 auto;
+}

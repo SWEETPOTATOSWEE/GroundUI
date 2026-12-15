@@ -1,0 +1,125 @@
+:root {
+  /* Google Calendar Event Colors - Foreground (text/accent line) */
+  /* Source: https://developers.google.com/calendar/api/v3/reference/colors */
+  /* Note: These colors are identical in light and dark modes */
+  --gcal-event-default: oklch(50% 0.18 255); /* Default (undefined) - Who knows */
+  --gcal-event-1: oklch(50% 0.0903 257.21);  /* #a4bdfc */
+  --gcal-event-2: oklch(50% 0.1031 164.52);  /* #7ae7bf */
+  --gcal-event-3: oklch(50% 0.0986 303.37);  /* #dbadff */
+  --gcal-event-4: oklch(50% 0.1382 25.41);   /* #ff887c */
+  --gcal-event-5: oklch(50% 0.1534 92.18);   /* #fbd75b */
+  --gcal-event-6: oklch(50% 0.1498 52.64);   /* #ffb878 */
+  --gcal-event-7: oklch(50% 0.1094 209.77);  /* #46d6db */
+  --gcal-event-8: oklch(50% 0.0000 0);       /* #e1e1e1 */
+  --gcal-event-9: oklch(50% 0.1651 264.32);  /* #5484ed */
+  --gcal-event-10: oklch(50% 0.1432 142.17); /* #51b749 */
+  --gcal-event-11: oklch(50% 0.2075 27.08);  /* #dc2127 */
+
+  /* Google Calendar Event Colors - Original (modal palette) */
+  --gcal-original-event-default: oklch(65.86% 0.18 255); /* #039be5 */
+  --gcal-original-event-1: oklch(79.42% 0.0903 257.21);  /* #a4bdfc */
+  --gcal-original-event-2: oklch(84.27% 0.1031 164.52);  /* #7ae7bf */
+  --gcal-original-event-3: oklch(81.88% 0.0986 303.37);  /* #dbadff */
+  --gcal-original-event-4: oklch(75.09% 0.1382 25.41);   /* #ff887c */
+  --gcal-original-event-5: oklch(86.36% 0.1534 92.18);   /* #fbd75b */
+  --gcal-original-event-6: oklch(82.07% 0.1498 52.64);   /* #ffb878 */
+  --gcal-original-event-7: oklch(80.23% 0.1094 209.77);  /* #46d6db */
+  --gcal-original-event-8: oklch(92.54% 0.0000 0);       /* #e1e1e1 */
+  --gcal-original-event-9: oklch(62.71% 0.1651 264.32);  /* #5484ed */
+  --gcal-original-event-10: oklch(67.43% 0.1432 142.17); /* #51b749 */
+  --gcal-original-event-11: oklch(59.18% 0.2075 27.08);  /* #dc2127 */
+
+  /* Google Calendar Event Colors - Background (card fill) */
+  --gcal-event-bg-default: oklch(95% 0.1 255);
+  --gcal-event-bg-1: oklch(95% 0.1 257.21);
+  --gcal-event-bg-2: oklch(95% 0.1 164.52);
+  --gcal-event-bg-3: oklch(95% 0.1 303.37);
+  --gcal-event-bg-4: oklch(95% 0.1 25.41);
+  --gcal-event-bg-5: oklch(95% 0.1 92.18);
+  --gcal-event-bg-6: oklch(95% 0.1 52.64);
+  --gcal-event-bg-7: oklch(95% 0.1 209.77);
+  --gcal-event-bg-8: oklch(95% 0.1 0);
+  --gcal-event-bg-9: oklch(95% 0.1 264.32);
+  --gcal-event-bg-10: oklch(90% 0.1 142.17);
+  --gcal-event-bg-11: oklch(95% 0.1 27.08);
+
+  /* Google Calendar Original Colors (Calendar colorId 1??4) */
+  --gcal-original-calendar-default: oklch(55% 0.18 255);
+  --gcal-original-calendar-1:  oklch(0.607857 0.079790 39.80);
+  --gcal-original-calendar-2:  oklch(0.643603 0.128815 25.38);
+  --gcal-original-calendar-3:  oklch(0.640326 0.228091 30.89);
+  --gcal-original-calendar-4:  oklch(0.673256 0.203413 31.92);
+  --gcal-original-calendar-5:  oklch(0.718203 0.183872 42.49);
+  --gcal-original-calendar-6:  oklch(0.809895 0.149405 68.56);
+  --gcal-original-calendar-7:  oklch(0.781811 0.158518 158.90);
+  --gcal-original-calendar-8:  oklch(0.642572 0.150355 156.18);
+  --gcal-original-calendar-9:  oklch(0.778596 0.190452 135.90);
+  --gcal-original-calendar-10: oklch(0.841332 0.147389 126.02);
+  --gcal-original-calendar-11: oklch(0.927551 0.124611 99.51);
+  --gcal-original-calendar-12: oklch(0.875393 0.134033 88.59);
+  --gcal-original-calendar-13: oklch(0.849351 0.091104 166.06);
+  --gcal-original-calendar-14: oklch(0.867675 0.066713 203.13);
+  --gcal-original-calendar-15: oklch(0.809693 0.062659 244.19);
+  --gcal-original-calendar-16: oklch(0.626912 0.159715 259.32);
+  --gcal-original-calendar-17: oklch(0.732217 0.141976 281.42);
+  --gcal-original-calendar-18: oklch(0.753563 0.144528 296.93);
+  --gcal-original-calendar-19: oklch(0.814064 0.000000 89.88);
+  --gcal-original-calendar-20: oklch(0.809672 0.014932 6.80);
+  --gcal-original-calendar-21: oklch(0.760972 0.045299 7.55);
+  --gcal-original-calendar-22: oklch(0.771524 0.126999 359.53);
+  --gcal-original-calendar-23: oklch(0.700009 0.182797 318.50);
+  --gcal-original-calendar-24: oklch(0.663973 0.154059 300.94);
+  /* Google Calendar Colors (Calendar colorId 1??4) */
+  --gcal-calendar-default: oklch(50% 0.18 255);
+  --gcal-calendar-1:  oklch(50% 0.07979 39.80);
+  --gcal-calendar-2:  oklch(50% 0.12882 25.38);
+  --gcal-calendar-3:  oklch(50% 0.22809 30.89);
+  --gcal-calendar-4:  oklch(50% 0.20341 31.92);
+  --gcal-calendar-5:  oklch(50% 0.18387 42.49);
+  --gcal-calendar-6:  oklch(50% 0.14941 68.56);
+  --gcal-calendar-7:  oklch(50% 0.15852 158.90);
+  --gcal-calendar-8:  oklch(50% 0.15036 156.18);
+  --gcal-calendar-9:  oklch(50% 0.19045 135.90);
+  --gcal-calendar-10: oklch(50% 0.14739 126.02);
+  --gcal-calendar-11: oklch(50% 0.12461 99.51);
+  --gcal-calendar-12: oklch(50% 0.13403 88.59);
+  --gcal-calendar-13: oklch(50% 0.09110 166.06);
+  --gcal-calendar-14: oklch(50% 0.06671 203.13);
+  --gcal-calendar-15: oklch(50% 0.06266 244.19);
+  --gcal-calendar-16: oklch(50% 0.15972 259.32);
+  --gcal-calendar-17: oklch(50% 0.14198 281.42);
+  --gcal-calendar-18: oklch(50% 0.14453 296.93);
+  --gcal-calendar-19: oklch(50% 0.00000 89.88);
+  --gcal-calendar-20: oklch(50% 0.01493 6.80);
+  --gcal-calendar-21: oklch(50% 0.04530 7.55);
+  --gcal-calendar-22: oklch(50% 0.12700 359.53);
+  --gcal-calendar-23: oklch(50% 0.18280 318.50);
+  --gcal-calendar-24: oklch(50% 0.15406 300.94);
+  /* Google Calendar bg Colors (Calendar colorId 1??4) */
+  --gcal-calendar-bg-default: oklch(95% 0.1 255);
+  --gcal-calendar-bg-1:  oklch(95% 0.1 39.80);
+  --gcal-calendar-bg-2:  oklch(95% 0.1 25.38);
+  --gcal-calendar-bg-3:  oklch(95% 0.1 30.89);
+  --gcal-calendar-bg-4:  oklch(95% 0.1 31.92);
+  --gcal-calendar-bg-5:  oklch(95% 0.1 42.49);
+  --gcal-calendar-bg-6:  oklch(95% 0.1 68.56);
+  --gcal-calendar-bg-7:  oklch(95% 0.1 158.90);
+  --gcal-calendar-bg-8:  oklch(95% 0.1 156.18);
+  --gcal-calendar-bg-9:  oklch(95% 0.1 135.90);
+  --gcal-calendar-bg-10: oklch(95% 0.1 126.02);
+  --gcal-calendar-bg-11: oklch(95% 0.1 99.51);
+  --gcal-calendar-bg-12: oklch(95% 0.1 88.59);
+  --gcal-calendar-bg-13: oklch(95% 0.1 166.06);
+  --gcal-calendar-bg-14: oklch(95% 0.1 203.13);
+  --gcal-calendar-bg-15: oklch(95% 0.1 244.19);
+  --gcal-calendar-bg-16: oklch(95% 0.1 259.32);
+  --gcal-calendar-bg-17: oklch(95% 0.1 281.42);
+  --gcal-calendar-bg-18: oklch(95% 0.1 296.93);
+  --gcal-calendar-bg-19: oklch(95% 0 89.88);
+  --gcal-calendar-bg-20: oklch(95% 0.1 6.80);
+  --gcal-calendar-bg-21: oklch(95% 0.1 7.55);
+  --gcal-calendar-bg-22: oklch(95% 0.1 359.53);
+  --gcal-calendar-bg-23: oklch(95% 0.1 318.50);
+  --gcal-calendar-bg-24: oklch(95% 0.1 300.94);
+
+}

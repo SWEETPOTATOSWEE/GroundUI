@@ -1,0 +1,135 @@
+/* Slider styles */
+
+.slider {
+  @apply grid w-full gap-1;
+
+  --slider-track-size: 1.25rem;
+  --slider-thumb-size: 1.5rem;
+  --slider-hit-size: 1.75rem;
+  --slider-thumb-shadow-short: 0 1px 3px color-mix(in oklch, var(--black) 16%, transparent);
+  --slider-thumb-shadow-wide: 0 0 12px color-mix(in oklch, var(--black) 12%, transparent);
+
+  grid-template-areas:
+    "label output"
+    "track track";
+  grid-template-columns: 1fr auto;
+
+  [data-slot="label"] {
+    @apply w-fit text-sm font-medium;
+
+    grid-area: label;
+  }
+
+  .slider__output {
+    @apply text-sm font-medium tabular-nums;
+
+    grid-area: output;
+  }
+
+  .slider__track {
+    @apply relative shape-pill bg-default;
+
+    grid-area: track;
+  }
+
+  .slider__fill {
+    @apply pointer-events-none absolute shape-pill bg-accent;
+
+    inset: 0;
+  }
+
+  .slider__thumb {
+    /* The hit area is transparent; the visible thumb is the circle. */
+    @apply absolute flex cursor-grab items-center justify-center shape-circle bg-transparent no-highlight;
+
+    /* after: Visible thumb element */
+    &::after {
+      @apply relative z-10 control-thumb-surface;
+      content: "";
+      width: var(--slider-thumb-size);
+      height: var(--slider-thumb-size);
+      @apply origin-center;
+    }
+
+    /* Dragging state */
+    &[data-dragging="true"] {
+      @apply cursor-grabbing;
+    }
+    &:not([data-disabled="true"]):is(:active, [data-dragging="true"])::after {
+      @apply control-thumb-pressed;
+    }
+
+    /* Focus state - increase z-index */
+    &[data-focus-visible="true"] {
+      @apply z-10 status-focused;
+    }
+
+    /* Disabled state */
+    &[data-disabled="true"] {
+      @apply cursor-default;
+    }
+  }
+
+  /* Disabled state */
+  &:disabled,
+  &[data-disabled="true"],
+  &[aria-disabled="true"] {
+    @apply status-disabled;
+
+    [data-slot="label"] {
+      @apply opacity-100;
+    }
+  }
+
+  /* Horizontal orientation */
+  &[data-orientation="horizontal"] {
+    flex-direction: column;
+
+    .slider__track {
+      width: calc(100% - var(--slider-hit-size));
+      height: var(--slider-track-size);
+      margin-inline: auto;
+    }
+
+    .slider__thumb {
+      @apply top-1/2;
+      width: var(--slider-hit-size);
+      height: var(--slider-hit-size);
+    }
+  }
+
+  /* Vertical orientation */
+  &[data-orientation="vertical"] {
+    @apply h-full gap-2;
+
+    flex-direction: row;
+    grid-template-areas:
+      "output"
+      "track"
+      "label";
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+
+    .slider__output {
+      text-align: center;
+    }
+
+    [data-slot="label"] {
+      text-align: center;
+    }
+
+    .slider__track {
+      height: calc(100% - var(--slider-hit-size));
+      width: var(--slider-track-size);
+      margin-block: auto;
+      justify-self: center;
+    }
+
+    .slider__thumb {
+      /* Cross-axis centering; React Aria applies a physical translateX(-50%), so keep left-1/2 for RTL correctness */
+      @apply left-1/2;
+      width: var(--slider-hit-size);
+      height: var(--slider-hit-size);
+    }
+  }
+}

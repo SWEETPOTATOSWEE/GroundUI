@@ -1,0 +1,20 @@
+{
+  "name": "custom-groundui-workspace",
+  "version": "3.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Custom GroundUI v3.3.0 fork (upstream v3.2.6) with Unified Conformal Intrinsic Cesàro G2 Shape System, Adaptive Glassmorphism, and physical spring motion",
+  "scripts": {
+    "dev": "npm --prefix frontend-next run dev",
+    "build": "npm --prefix frontend-next run build",
+    "start": "npm --prefix frontend-next run start",
+    "test": "npm --prefix frontend-next run test",
+    "lint": "npm --prefix frontend-next run lint",
+    "groundui:build": "npm --prefix frontend-next run groundui:build",
+    "groundui:use": "npm --prefix frontend-next run groundui:use",
+    "groundui:check": "npm --prefix frontend-next run groundui:check",
+    "groundui:sync": "npm --prefix frontend-next run groundui:sync",
+    "shape:check": "npm --prefix frontend-next run shape:check",
+    "export:ui": "node scripts/export-custom-ui.mjs"
+  }
+}

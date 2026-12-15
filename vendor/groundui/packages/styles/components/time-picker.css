@@ -1,0 +1,129 @@
+/* ==========================================================================
+   TimePicker - Time selection trigger, popover container, and wheel panel
+   ========================================================================== */
+
+.time-picker {
+  @apply inline-flex flex-col gap-1;
+
+  .date-input-group__suffix,
+  .date-input-group__prefix {
+    @apply pointer-events-auto;
+  }
+
+  /* Keep numeric and AM/PM segments fixed-width so trigger width never jitters as time changes */
+  .date-input-group__segment {
+    @apply tabular-nums;
+
+    &[data-type="hour"],
+    &[data-type="minute"],
+    &[data-type="second"] {
+      min-width: calc(2ch + 0.25rem);
+    }
+
+    &[data-type="dayPeriod"] {
+      min-width: calc(2.5ch + 0.25rem);
+      text-align: center;
+    }
+  }
+}
+
+.time-picker__trigger {
+  @apply inline-flex w-full items-center shape-pill p-1 text-sm no-highlight;
+
+  cursor: var(--cursor-interactive);
+
+  &:focus-visible:not(:active):not([data-pressed="true"]):not(:where(.date-input-group *)):not([data-focused]):not([aria-expanded="true"]):not([data-open="true"]):not(.time-picker__trigger--ghost, .time-picker__trigger--glass, .time-picker__trigger--liquid-glass),
+  &[data-focus-visible="true"]:not(:active):not([data-pressed="true"]):not(:where(.date-input-group *)):not([aria-expanded="true"]):not([data-open="true"]):not(.time-picker__trigger--ghost, .time-picker__trigger--glass, .time-picker__trigger--liquid-glass) {
+    @apply status-focused;
+  }
+
+  &.time-picker__trigger--ghost:not(:active):not([data-pressed="true"]):not(:where(.date-input-group *)):is(:focus-visible, [data-focus-visible="true"]):not([aria-expanded="true"]):not([data-open="true"]) {
+    @apply focus-outline;
+  }
+
+  &:disabled,
+  &[data-disabled="true"],
+  &[aria-disabled="true"] {
+    @apply status-disabled;
+  }
+}
+
+.time-picker__trigger-indicator {
+  @apply inline-flex size-4 items-center justify-center text-field-placeholder;
+}
+
+.time-picker__popover {
+  @apply w-fit origin-(--trigger-anchor-point) scrollbar-none overflow-y-auto overscroll-contain bg-overlay p-3;
+
+  &:not([data-trigger-variant="ghost"]):is([data-trigger-variant="secondary"], .glass-surface, .liquid-glass-surface) { box-shadow: var(--overlay-shadow); }
+  &:not([data-trigger-variant="ghost"]):not([data-trigger-variant="secondary"]):not(.glass-surface, .liquid-glass-surface) { box-shadow: var(--primary-overlay-shadow); }
+  @apply shape-squircle shape-radius-modal;
+
+  &:focus-visible:not([data-focused]),
+  &[data-focus-visible="true"] {
+    @apply outline-none;
+  }
+
+  &[data-exiting="true"] {
+    @apply pointer-events-none;
+  }
+}
+
+/* Matches Calendar's w-63 max-w-63 width inside DatePicker.Popover with a compact wheel height */
+.time-picker__panel {
+  --time-picker-panel-height: 11rem;
+  --time-picker-item-height: 2rem;
+
+  @apply relative flex w-63 max-w-63 items-center gap-1;
+  height: var(--time-picker-panel-height);
+}
+
+/* Subtle neutral selection band centered across all wheel columns */
+.time-picker__indicator {
+  @apply pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 shape-pill;
+  height: var(--time-picker-item-height);
+  background-color: var(--popup-item-hover-color, color-mix(in oklch, var(--foreground) 7%, transparent));
+}
+
+.time-picker__column {
+  @apply relative z-1 flex h-full min-w-0 flex-1 flex-col items-center justify-center;
+}
+
+.time-picker__column-list {
+  @apply flex h-full w-full flex-col overscroll-contain;
+  padding-block: calc((var(--time-picker-panel-height) - var(--time-picker-item-height)) / 2);
+  -webkit-overflow-scrolling: touch;
+}
+
+.time-picker__separator {
+  @apply relative z-1 flex shrink-0 items-center justify-center px-0.5 text-sm font-medium text-foreground/60 select-none;
+}
+
+.time-picker__option {
+  @apply flex w-full shrink-0 items-center justify-center shape-pill px-2 text-sm font-normal text-foreground/45 tabular-nums outline-none select-none no-highlight;
+  height: var(--time-picker-item-height);
+  cursor: var(--cursor-interactive);
+
+  @media (hover: hover) {
+    &:hover:not([data-selected="true"]):not(:disabled):not([data-disabled="true"]),
+    &[data-hovered="true"]:not([data-selected="true"]):not(:disabled):not([data-disabled="true"]) {
+      @apply text-foreground/75;
+    }
+  }
+
+  /* Neutral, low-contrast selected state (no primary/accent fill) */
+  &[data-selected="true"] {
+    @apply font-medium text-foreground;
+  }
+
+  &:focus-visible:not([data-focused]),
+  &[data-focus-visible="true"] {
+    @apply status-focused;
+  }
+
+  &:disabled,
+  &[data-disabled="true"],
+  &[aria-disabled="true"] {
+    @apply status-disabled;
+  }
+}

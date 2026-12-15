@@ -1,0 +1,461 @@
+{
+  "components": {
+    "accordion": {
+      "files": 2,
+      "gzip": "2.86",
+      "min": "14.18"
+    },
+    "alert": {
+      "files": 2,
+      "gzip": "0.94",
+      "min": "4.91"
+    },
+    "alert-dialog": {
+      "files": 2,
+      "gzip": "3.88",
+      "min": "20.28"
+    },
+    "autocomplete": {
+      "files": 2,
+      "gzip": "2.56",
+      "min": "11.52"
+    },
+    "avatar": {
+      "files": 2,
+      "gzip": "0.96",
+      "min": "3.74"
+    },
+    "avatar-group": {
+      "files": 3,
+      "gzip": "1.17",
+      "min": "4.08"
+    },
+    "badge": {
+      "files": 2,
+      "gzip": "0.74",
+      "min": "2.98"
+    },
+    "breadcrumbs": {
+      "files": 2,
+      "gzip": "0.83",
+      "min": "3.10"
+    },
+    "button": {
+      "files": 2,
+      "gzip": "1.58",
+      "min": "5.27"
+    },
+    "button-group": {
+      "files": 2,
+      "gzip": "0.98",
+      "min": "3.46"
+    },
+    "calendar": {
+      "files": 4,
+      "gzip": "3.00",
+      "min": "16.45"
+    },
+    "calendar-year-picker": {
+      "files": 4,
+      "gzip": "3.98",
+      "min": "18.48"
+    },
+    "card": {
+      "files": 2,
+      "gzip": "0.84",
+      "min": "4.64"
+    },
+    "checkbox": {
+      "files": 2,
+      "gzip": "2.61",
+      "min": "9.30"
+    },
+    "checkbox-group": {
+      "files": 2,
+      "gzip": "0.48",
+      "min": "1.16"
+    },
+    "chip": {
+      "files": 2,
+      "gzip": "0.65",
+      "min": "2.35"
+    },
+    "close-button": {
+      "files": 2,
+      "gzip": "0.52",
+      "min": "1.39"
+    },
+    "color-area": {
+      "files": 2,
+      "gzip": "0.71",
+      "min": "2.67"
+    },
+    "color-field": {
+      "files": 2,
+      "gzip": "0.60",
+      "min": "1.66"
+    },
+    "color-input-group": {
+      "files": 2,
+      "gzip": "0.92",
+      "min": "4.36"
+    },
+    "color-picker": {
+      "files": 3,
+      "gzip": "4.19",
+      "min": "16.21"
+    },
+    "color-slider": {
+      "files": 2,
+      "gzip": "2.20",
+      "min": "8.33"
+    },
+    "color-swatch": {
+      "files": 2,
+      "gzip": "0.48",
+      "min": "1.26"
+    },
+    "color-swatch-picker": {
+      "files": 2,
+      "gzip": "1.49",
+      "min": "6.05"
+    },
+    "date-field": {
+      "files": 2,
+      "gzip": "0.62",
+      "min": "1.77"
+    },
+    "date-input-group": {
+      "files": 2,
+      "gzip": "1.25",
+      "min": "6.68"
+    },
+    "date-picker": {
+      "files": 2,
+      "gzip": "1.88",
+      "min": "7.90"
+    },
+    "date-range-picker": {
+      "files": 2,
+      "gzip": "1.96",
+      "min": "9.01"
+    },
+    "description": {
+      "files": 2,
+      "gzip": "0.40",
+      "min": "1.06"
+    },
+    "disclosure": {
+      "files": 2,
+      "gzip": "1.19",
+      "min": "6.38"
+    },
+    "disclosure-group": {
+      "files": 3,
+      "gzip": "1.01",
+      "min": "3.58"
+    },
+    "drawer": {
+      "files": 3,
+      "gzip": "4.28",
+      "min": "21.52"
+    },
+    "dropdown": {
+      "files": 2,
+      "gzip": "1.13",
+      "min": "6.50"
+    },
+    "empty-state": {
+      "files": 2,
+      "gzip": "0.36",
+      "min": "0.91"
+    },
+    "error-message": {
+      "files": 2,
+      "gzip": "0.41",
+      "min": "1.08"
+    },
+    "field-error": {
+      "files": 2,
+      "gzip": "0.42",
+      "min": "1.08"
+    },
+    "fieldset": {
+      "files": 2,
+      "gzip": "1.37",
+      "min": "5.25"
+    },
+    "form": {
+      "files": 2,
+      "gzip": "0.25",
+      "min": "0.59"
+    },
+    "header": {
+      "files": 2,
+      "gzip": "0.32",
+      "min": "0.81"
+    },
+    "input": {
+      "files": 2,
+      "gzip": "0.80",
+      "min": "2.29"
+    },
+    "input-group": {
+      "files": 2,
+      "gzip": "1.17",
+      "min": "5.48"
+    },
+    "input-otp": {
+      "files": 2,
+      "gzip": "1.40",
+      "min": "6.02"
+    },
+    "kbd": {
+      "files": 3,
+      "gzip": "0.98",
+      "min": "3.50"
+    },
+    "label": {
+      "files": 2,
+      "gzip": "0.36",
+      "min": "0.93"
+    },
+    "link": {
+      "files": 2,
+      "gzip": "0.70",
+      "min": "2.42"
+    },
+    "list-box": {
+      "files": 2,
+      "gzip": "0.48",
+      "min": "1.31"
+    },
+    "list-box-item": {
+      "files": 2,
+      "gzip": "0.95",
+      "min": "3.13"
+    },
+    "list-box-section": {
+      "files": 2,
+      "gzip": "0.39",
+      "min": "1.04"
+    },
+    "menu": {
+      "files": 2,
+      "gzip": "0.45",
+      "min": "1.19"
+    },
+    "menu-item": {
+      "files": 2,
+      "gzip": "1.13",
+      "min": "4.34"
+    },
+    "menu-section": {
+      "files": 2,
+      "gzip": "0.38",
+      "min": "1.00"
+    },
+    "meter": {
+      "files": 2,
+      "gzip": "0.83",
+      "min": "3.58"
+    },
+    "modal": {
+      "files": 3,
+      "gzip": "5.97",
+      "min": "30.29"
+    },
+    "number-field": {
+      "files": 2,
+      "gzip": "1.19",
+      "min": "6.46"
+    },
+    "pagination": {
+      "files": 2,
+      "gzip": "1.35",
+      "min": "8.47"
+    },
+    "popover": {
+      "files": 2,
+      "gzip": "1.14",
+      "min": "5.64"
+    },
+    "progress-bar": {
+      "files": 2,
+      "gzip": "0.88",
+      "min": "3.93"
+    },
+    "progress-circle": {
+      "files": 2,
+      "gzip": "1.09",
+      "min": "4.97"
+    },
+    "rac": {
+      "files": 1,
+      "gzip": "0.23",
+      "min": "0.34"
+    },
+    "radio": {
+      "files": 2,
+      "gzip": "0.96",
+      "min": "3.86"
+    },
+    "radio-group": {
+      "files": 2,
+      "gzip": "0.48",
+      "min": "1.24"
+    },
+    "range-calendar": {
+      "files": 2,
+      "gzip": "2.82",
+      "min": "15.43"
+    },
+    "scroll-shadow": {
+      "files": 3,
+      "gzip": "2.47",
+      "min": "8.60"
+    },
+    "search-field": {
+      "files": 2,
+      "gzip": "1.24",
+      "min": "5.95"
+    },
+    "select": {
+      "files": 2,
+      "gzip": "2.85",
+      "min": "11.22"
+    },
+    "separator": {
+      "files": 2,
+      "gzip": "0.43",
+      "min": "1.25"
+    },
+    "skeleton": {
+      "files": 2,
+      "gzip": "0.48",
+      "min": "1.20"
+    },
+    "slider": {
+      "files": 2,
+      "gzip": "1.31",
+      "min": "6.05"
+    },
+    "spinner": {
+      "files": 2,
+      "gzip": "1.13",
+      "min": "3.57"
+    },
+    "surface": {
+      "files": 2,
+      "gzip": "0.55",
+      "min": "1.66"
+    },
+    "switch": {
+      "files": 2,
+      "gzip": "3.24",
+      "min": "12.72"
+    },
+    "switch-group": {
+      "files": 2,
+      "gzip": "0.44",
+      "min": "1.18"
+    },
+    "table": {
+      "files": 2,
+      "gzip": "1.83",
+      "min": "11.88"
+    },
+    "tabs": {
+      "files": 2,
+      "gzip": "4.77",
+      "min": "21.95"
+    },
+    "tag": {
+      "files": 2,
+      "gzip": "0.93",
+      "min": "3.32"
+    },
+    "tag-group": {
+      "files": 2,
+      "gzip": "0.63",
+      "min": "2.36"
+    },
+    "textarea": {
+      "files": 2,
+      "gzip": "0.77",
+      "min": "2.24"
+    },
+    "textfield": {
+      "files": 2,
+      "gzip": "0.58",
+      "min": "1.83"
+    },
+    "time-field": {
+      "files": 2,
+      "gzip": "0.62",
+      "min": "1.77"
+    },
+    "time-picker": {
+      "files": 2,
+      "gzip": "5.45",
+      "min": "23.78"
+    },
+    "toast": {
+      "files": 4,
+      "gzip": "13.98",
+      "min": "57.63"
+    },
+    "toggle-button": {
+      "files": 2,
+      "gzip": "0.71",
+      "min": "1.96"
+    },
+    "toggle-button-group": {
+      "files": 2,
+      "gzip": "0.87",
+      "min": "3.29"
+    },
+    "toolbar": {
+      "files": 2,
+      "gzip": "0.58",
+      "min": "1.67"
+    },
+    "tooltip": {
+      "files": 2,
+      "gzip": "1.83",
+      "min": "6.54"
+    },
+    "typography": {
+      "files": 2,
+      "gzip": "0.68",
+      "min": "2.00"
+    }
+  },
+  "css": {
+    "styles": {
+      "gzip": "0.09",
+      "min": "0.07"
+    }
+  },
+  "hooks": {
+    "files": 10,
+    "gzip": "6.17",
+    "min": "22.19"
+  },
+  "main": {
+    "gzip": "3.81",
+    "min": "19.27"
+  },
+  "note": "Per-component figures are the sum of every .js file under that component directory (preserveModules). They do not include shared utils/hooks or a reachable-graph bundling of transitive imports. `total` is the gzip of every unique .js under dist/.",
+  "plugin": {},
+  "total": {
+    "files": 537,
+    "gzip": "271.11",
+    "min": "1361.59"
+  },
+  "utils": {
+    "files": 23,
+    "gzip": "38.39",
+    "min": "169.77"
+  }
+}

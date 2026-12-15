@@ -1,0 +1,32 @@
+/* ============================================================================
+   Base Styles
+   ========================================================================= */
+
+html,
+body {
+  margin: 0;
+  font-family: "Pretendard", sans-serif;
+  scrollbar-gutter: auto;
+}
+
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* Compact action button inside toast — match text line height */
+.toast .toast__action {
+  height: auto;
+  min-height: 0;
+  padding-block: 2px;
+  font-size: 0.8125rem;
+}

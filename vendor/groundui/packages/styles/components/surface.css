@@ -1,0 +1,409 @@
+/* Surface component styles */
+
+/* Block */
+.surface {
+  @apply relative text-foreground;
+}
+
+/* Modifier - variant */
+.surface--transparent {
+  @apply bg-transparent;
+}
+
+.surface--default {
+  @apply bg-surface text-surface-foreground;
+}
+
+.surface--secondary {
+  @apply bg-surface-secondary text-surface-secondary-foreground;
+}
+
+.surface--tertiary {
+  @apply bg-surface-tertiary text-surface-tertiary-foreground;
+}
+
+/* Both glass variants share the same external shadows. */
+:is(.glass-surface, .glass-field, .liquid-glass-surface, .liquid-glass-field) {
+  --liquid-glass-shadow-short: 0 0 3px color-mix(in srgb, var(--eclipse) 12%, transparent);
+  --liquid-glass-shadow-wide: 0 0 24px color-mix(in srgb, var(--eclipse) 9%, transparent);
+  --liquid-glass-shadow-pressed-short: 0 0 2px color-mix(in srgb, var(--eclipse) 10%, transparent);
+  --liquid-glass-shadow-pressed-wide: 0 0 12px color-mix(in srgb, var(--eclipse) 8%, transparent);
+}
+
+:where(.dark, [data-theme="dark"]) :is(.glass-surface, .glass-field, .liquid-glass-surface, .liquid-glass-field) {
+  --liquid-glass-shadow-short: 0 1px 3px color-mix(in srgb, var(--black) 34%, transparent);
+  --liquid-glass-shadow-wide: 0 0 24px color-mix(in srgb, var(--black) 30%, transparent);
+  --liquid-glass-shadow-pressed-short: 0 1px 2px color-mix(in srgb, var(--black) 30%, transparent);
+  --liquid-glass-shadow-pressed-wide: 0 0 12px color-mix(in srgb, var(--black) 26%, transparent);
+}
+
+/* Adaptive glassmorphism treatment (double box-shadow + backdrop-filter, no gradient border mask). */
+.glass-surface,
+.glass-field {
+  --glass-tint-strength: 70%;
+  --glass-blur: 6px;
+  --glass-bg-start: color-mix(in srgb, var(--surface) 24%, transparent);
+  --glass-bg-end: color-mix(in srgb, var(--surface) 10%, transparent);
+  --glass-bg-hover-start: color-mix(in srgb, var(--surface) 34%, transparent);
+  --glass-bg-hover-end: color-mix(in srgb, var(--surface) 18%, transparent);
+  --glass-background: color-mix(in srgb, var(--surface) var(--glass-tint-strength), transparent);
+  --glass-background-hover: color-mix(in srgb, var(--surface) var(--glass-tint-strength), transparent);
+  --glass-bg: linear-gradient(135deg, var(--glass-bg-start) 0%, var(--glass-bg-end) 100%);
+  --glass-bg-hover: linear-gradient(135deg, var(--glass-bg-hover-start) 0%, var(--glass-bg-hover-end) 100%);
+  --glass-saturation: 100%;
+  --glass-brightness: 115%;
+  --glass-contrast: 60%;
+  --glass-backdrop: blur(var(--glass-blur)) saturate(var(--glass-saturation)) brightness(var(--glass-brightness)) contrast(var(--glass-contrast));
+  --glass-shadow-inset-highlight: inset 1px 1px 0px 0px color-mix(in srgb, var(--white) 95%, transparent);
+  --glass-shadow-inset-ring: inset 0px 0px 0px 1px color-mix(in srgb, var(--white) 60%, transparent);
+  --glass-shadow-outer-ring: 0px 0px 0px 1px color-mix(in srgb, var(--eclipse) 10%, transparent);
+  --glass-shadow-ambient: var(--liquid-glass-shadow-short), var(--liquid-glass-shadow-wide);
+  --glass-shadow-ambient-pressed: var(--liquid-glass-shadow-pressed-short), var(--liquid-glass-shadow-pressed-wide);
+  --glass-shadow:
+    var(--glass-shadow-inset-highlight),
+    var(--glass-shadow-inset-ring),
+    var(--glass-shadow-outer-ring),
+    var(--glass-shadow-ambient);
+  --glass-shadow-pressed:
+    var(--glass-shadow-inset-highlight),
+    var(--glass-shadow-inset-ring),
+    var(--glass-shadow-outer-ring),
+    var(--glass-shadow-ambient-pressed);
+  --glass-text-shadow: 0 1px 1px color-mix(in srgb, var(--white) 80%, transparent);
+
+  position: relative;
+  z-index: 0;
+  background-color: transparent;
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--glass-shadow);
+  text-shadow: var(--glass-text-shadow);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    corner-shape: inherit;
+    border-shape: inherit;
+    -webkit-clip-path: var(--shape-clip-path, none);
+    clip-path: var(--shape-clip-path, none);
+    background-color: var(--glass-background);
+    background-image: var(--glass-bg);
+    background-repeat: no-repeat;
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    backdrop-filter: var(--glass-backdrop);
+    box-shadow:
+      var(--glass-shadow-inset-highlight),
+      var(--glass-shadow-inset-ring);
+    /* Droplet motion hides a trigger's own glass layer while its popup owns the shell. */
+    opacity: var(--glass-surface-opacity, 1);
+  }
+}
+
+.glass-surface {
+  position: relative;
+  z-index: 0;
+  color: var(--surface-foreground);
+  --overlay-shadow: var(--glass-shadow);
+
+  &::before {
+    opacity: var(--glass-surface-opacity, 1);
+  }
+
+  & > [data-slot="glass-outline"] {
+    position: absolute;
+    /* Keep decoration inside the surface so reveal clipping never hides it. */
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+/* Moving overlay glass samples the fading dim layer. Keep its filter surface
+   promoted independently so the static G2 mask/filter need not be repainted by
+   each host transform or content fade. Scope promotion to mounted overlays. */
+:is(
+  .modal__dialog,
+  .alert-dialog__dialog,
+  .drawer__dialog,
+  .popover,
+  .dropdown__popover,
+  .select__popover,
+  .autocomplete__popover,
+  .date-picker__popover,
+  .date-range-picker__popover,
+  .time-picker__popover,
+  .color-picker__popover
+).glass-surface::before {
+  will-change: opacity;
+  transform: translateZ(0);
+}
+
+.glass-surface[data-trigger-morph="true"],
+:is(
+  .popover,
+  .dropdown__popover,
+  .select__popover,
+  .autocomplete__popover,
+  .date-picker__popover,
+  .date-range-picker__popover,
+  .time-picker__popover,
+  .color-picker__popover,
+  .tooltip,
+  .modal__dialog,
+  .drawer__dialog,
+  .alert-dialog__dialog,
+  .toast
+).glass-surface[data-trigger-morph="true"] {
+  box-shadow:
+    inset 1px 1px 0px 0px color-mix(in srgb, var(--white) calc(95% * var(--glass-shell-mix, 1)), transparent),
+    inset 0px 0px 0px 1px color-mix(in srgb, var(--white) calc(60% * var(--glass-shell-mix, 1)), transparent),
+    0px 0px 0px 1px color-mix(in srgb, var(--eclipse) calc(10% * var(--glass-shell-mix, 1)), transparent),
+    0 0 3px color-mix(in srgb, var(--eclipse) calc(12% * var(--glass-shell-mix, 1)), transparent),
+    0 0 24px color-mix(in srgb, var(--eclipse) calc(9% * var(--glass-shell-mix, 1)), transparent);
+
+  &::before {
+    background-color: color-mix(
+      in oklab,
+      var(--trigger-morph-bg, var(--glass-background)) calc((1 - var(--glass-shell-mix, 1)) * 100%),
+      var(--glass-background)
+    );
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--trigger-morph-bg, var(--glass-bg-start)) calc((1 - var(--glass-shell-mix, 1)) * 100%), var(--glass-bg-start)) 0%,
+      color-mix(in oklab, var(--trigger-morph-bg, var(--glass-bg-end)) calc((1 - var(--glass-shell-mix, 1)) * 100%), var(--glass-bg-end)) 100%
+    );
+    box-shadow:
+      inset 1px 1px 0px 0px color-mix(in srgb, var(--white) calc(95% * var(--glass-shell-mix, 1)), transparent),
+      inset 0px 0px 0px 1px color-mix(in srgb, var(--white) calc(60% * var(--glass-shell-mix, 1)), transparent);
+  }
+}
+
+:where(.dark, [data-theme="dark"]) .glass-surface[data-trigger-morph="true"],
+:where(.dark, [data-theme="dark"]) :is(
+  .popover,
+  .dropdown__popover,
+  .select__popover,
+  .autocomplete__popover,
+  .date-picker__popover,
+  .date-range-picker__popover,
+  .time-picker__popover,
+  .color-picker__popover,
+  .tooltip,
+  .modal__dialog,
+  .drawer__dialog,
+  .alert-dialog__dialog,
+  .toast
+).glass-surface[data-trigger-morph="true"] {
+  box-shadow:
+    inset 0px 0px 0px 0px transparent,
+    inset 0px 0px 0px 1px color-mix(in srgb, var(--white) calc(18% * var(--glass-shell-mix, 1)), transparent),
+    0px 0px 0px 1px color-mix(in srgb, var(--black) calc(60% * var(--glass-shell-mix, 1)), transparent),
+    0 1px 3px color-mix(in srgb, var(--black) calc(34% * var(--glass-shell-mix, 1)), transparent),
+    0 0 24px color-mix(in srgb, var(--black) calc(30% * var(--glass-shell-mix, 1)), transparent);
+
+  &::before {
+    box-shadow:
+      inset 0px 0px 0px 0px transparent,
+      inset 0px 0px 0px 1px color-mix(in srgb, var(--white) calc(18% * var(--glass-shell-mix, 1)), transparent);
+  }
+}
+
+:where(.dark, [data-theme="dark"]) .glass-surface,
+:where(.dark, [data-theme="dark"]) .glass-field {
+  --glass-bg-start: color-mix(in srgb, var(--surface-secondary) 24%, transparent);
+  --glass-bg-end: color-mix(in srgb, var(--surface) 10%, transparent);
+  --glass-bg-hover-start: color-mix(in srgb, var(--surface-tertiary) 34%, transparent);
+  --glass-bg-hover-end: color-mix(in srgb, var(--surface-secondary) 18%, transparent);
+  --glass-background: color-mix(in srgb, var(--surface-secondary) var(--glass-tint-strength), transparent);
+  --glass-background-hover: color-mix(in srgb, var(--surface-tertiary) var(--glass-tint-strength), transparent);
+  --glass-brightness: 70%;
+  /* Uniform dark rim: an offset top-left highlight reads as thicker top/left edges. */
+  --glass-shadow-inset-highlight: inset 0px 0px 0px 0px transparent;
+  --glass-shadow-inset-ring: inset 0px 0px 0px 1px color-mix(in srgb, var(--white) 18%, transparent);
+  --glass-shadow-outer-ring: 0px 0px 0px 1px color-mix(in srgb, var(--black) 60%, transparent);
+  --glass-text-shadow: 0 1px 3px color-mix(in srgb, var(--black) 50%, transparent);
+}
+
+/* Compensate for the 50% (light) / 60% (dark) black dim layer of opaque/blur backdrops
+   so glass dialogs retain identical backdrop luminance and tint to transparent backdrops. */
+:is(
+  .modal__backdrop--opaque,
+  .modal__backdrop--blur,
+  .alert-dialog__backdrop--opaque,
+  .alert-dialog__backdrop--blur,
+  .drawer__backdrop--opaque,
+  .drawer__backdrop--blur
+) :is(.modal__dialog, .alert-dialog__dialog, .drawer__dialog).glass-surface {
+  --glass-backdrop: blur(var(--glass-blur)) brightness(200%) saturate(var(--glass-saturation)) brightness(var(--glass-brightness)) contrast(var(--glass-contrast));
+}
+
+:where(.dark, [data-theme="dark"]) :is(
+  .modal__backdrop--opaque,
+  .modal__backdrop--blur,
+  .alert-dialog__backdrop--opaque,
+  .alert-dialog__backdrop--blur,
+  .drawer__backdrop--opaque,
+  .drawer__backdrop--blur
+) :is(.modal__dialog, .alert-dialog__dialog, .drawer__dialog).glass-surface {
+  --glass-backdrop: blur(var(--glass-blur)) brightness(250%) saturate(var(--glass-saturation)) brightness(var(--glass-brightness)) contrast(var(--glass-contrast));
+}
+
+/* Shared glass state behavior for input shells and native input elements. */
+.glass-field {
+  color: var(--field-foreground);
+  border: 0;
+
+  @media (hover: hover) {
+    &:hover:not(:focus):not(:focus-within):not([data-focus-within="true"]):not([data-focused="true"]),
+    &[data-hovered="true"]:not(:focus):not(:focus-within):not([data-focus-within="true"]):not([data-focused="true"]) {
+      --glass-background: var(--glass-background-hover);
+      --glass-bg: var(--glass-bg-hover);
+    }
+  }
+
+  &:not(button):is(:focus, :focus-within, [data-focus-within="true"], [data-focused="true"]):not([aria-expanded="true"]):not([data-open="true"]):not(:has([aria-expanded="true"], [data-open="true"])),
+  &:is(:focus-visible, [data-focus-visible="true"], [data-active="true"]):not([aria-expanded="true"]):not([data-open="true"]):not(:has([aria-expanded="true"], [data-open="true"])) {
+    @apply focus-outline;
+  }
+
+  &[data-invalid="true"],
+  &[aria-invalid="true"],
+  &:has([aria-invalid="true"], [data-invalid="true"]) {
+    --glass-shadow-outer-ring: 0px 0px 0px 1px var(--color-field-border-invalid, var(--danger));
+  }
+
+  &[data-disabled="true"],
+  &[aria-disabled="true"],
+  &:has(input:disabled, textarea:disabled) {
+    @apply status-disabled;
+  }
+}
+
+/* Shared liquid-glass treatment for surfaces, buttons, and fields. */
+.liquid-glass-surface,
+.liquid-glass-field {
+  --liquid-glass-background: var(--surface-tertiary);
+  --liquid-glass-background-hover: color-mix(in oklab, var(--surface-secondary) 52%, var(--white) 48%);
+  --liquid-glass-outline-block-width: 1px;
+  --liquid-glass-outline-block-fade: 9px;
+  --liquid-glass-outline-color: var(--white);
+  --liquid-glass-highlight: color-mix(in srgb, var(--snow) 74%, var(--surface-secondary) 26%);
+  --liquid-glass-highlight-strength: 60%;
+  --liquid-glass-highlight-hover-strength: 72%;
+  --liquid-glass-highlight-long-strength: 0%;
+  --liquid-glass-highlight-fade: 8px;
+  --liquid-glass-highlight-long-fade: 10px;
+
+  background-color: var(--liquid-glass-background);
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--liquid-glass-highlight) var(--liquid-glass-highlight-strength), transparent), transparent var(--liquid-glass-highlight-fade)),
+    linear-gradient(to top, color-mix(in srgb, var(--liquid-glass-highlight) var(--liquid-glass-highlight-strength), transparent), transparent var(--liquid-glass-highlight-fade)),
+    linear-gradient(to bottom, color-mix(in srgb, var(--liquid-glass-highlight) var(--liquid-glass-highlight-long-strength), transparent), transparent var(--liquid-glass-highlight-long-fade)),
+    linear-gradient(to top, color-mix(in srgb, var(--liquid-glass-highlight) var(--liquid-glass-highlight-long-strength), transparent), transparent var(--liquid-glass-highlight-long-fade));
+  background-repeat: no-repeat;
+  box-shadow:
+    var(--liquid-glass-shadow-short),
+    var(--liquid-glass-shadow-wide);
+}
+
+.liquid-glass-surface {
+  position: relative;
+  isolation: isolate;
+  color: var(--surface-foreground);
+  --overlay-shadow: var(--liquid-glass-shadow-short), var(--liquid-glass-shadow-wide);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--liquid-glass-outline-block-width) solid var(--liquid-glass-outline-color);
+    border-radius: inherit;
+    corner-shape: inherit;
+    border-shape: inherit;
+    pointer-events: none;
+  }
+
+  & > [data-slot="glass-outline"] {
+    position: absolute;
+    /* Keep decoration inside the surface so reveal clipping never hides it. */
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &:not(:is(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *)) {
+    --liquid-glass-outline-side-width: 1px;
+    --liquid-glass-outline-side-color: color-mix(in srgb, var(--black) 30%, transparent);
+    --liquid-glass-outline-side-solid-length: 60%;
+
+    &::before {
+      -webkit-mask-image: linear-gradient(to bottom, black 0px, transparent var(--liquid-glass-outline-block-fade), transparent calc(100% - var(--liquid-glass-outline-block-fade)), black 100%);
+      mask-image: linear-gradient(to bottom, black 0px, transparent var(--liquid-glass-outline-block-fade), transparent calc(100% - var(--liquid-glass-outline-block-fade)), black 100%);
+    }
+
+    & > [data-slot="glass-outline"] {
+      border: var(--liquid-glass-outline-side-width) solid var(--liquid-glass-outline-side-color);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black calc((100% - var(--liquid-glass-outline-side-solid-length)) / 2), black calc((100% + var(--liquid-glass-outline-side-solid-length)) / 2), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black calc((100% - var(--liquid-glass-outline-side-solid-length)) / 2), black calc((100% + var(--liquid-glass-outline-side-solid-length)) / 2), transparent 100%);
+    }
+  }
+}
+
+:where(.dark, [data-theme="dark"]) .liquid-glass-surface,
+:where(.dark, [data-theme="dark"]) .liquid-glass-field {
+  --liquid-glass-background: var(--surface);
+  --liquid-glass-background-hover: color-mix(in oklab, var(--surface) 84%, var(--surface-foreground) 16%);
+  --liquid-glass-outline-block-width: 1px;
+  --liquid-glass-outline-color: color-mix(in srgb, var(--border) 66%, var(--surface-foreground) 34%);
+  --liquid-glass-highlight: color-mix(in srgb, var(--surface-hover) 78%, var(--surface-foreground) 22%);
+  --liquid-glass-highlight-strength: 52%;
+  --liquid-glass-highlight-hover-strength: 64%;
+  --liquid-glass-highlight-long-strength: 12%;
+  --liquid-glass-highlight-fade: 4px;
+}
+
+:where(.dark, [data-theme="dark"]) .liquid-glass-surface::before {
+  -webkit-mask-image: linear-gradient(to bottom, black 0px, transparent var(--liquid-glass-outline-block-fade), transparent calc(100% - var(--liquid-glass-outline-block-fade)), black 100%);
+  mask-image: linear-gradient(to bottom, black 0px, transparent var(--liquid-glass-outline-block-fade), transparent calc(100% - var(--liquid-glass-outline-block-fade)), black 100%);
+}
+
+/* Shared liquid-glass state behavior for input shells and native input elements. */
+.liquid-glass-field {
+  color: var(--field-foreground);
+  border: 0;
+
+  @media (hover: hover) {
+    &:hover:not(:focus):not(:focus-within):not([data-focus-within="true"]):not([data-focused="true"]),
+    &[data-hovered="true"]:not(:focus):not(:focus-within):not([data-focus-within="true"]):not([data-focused="true"]) {
+      --liquid-glass-background: var(--liquid-glass-background-hover);
+      --liquid-glass-highlight-strength: var(--liquid-glass-highlight-hover-strength);
+    }
+  }
+
+  &:not(button):is(:focus, :focus-within, [data-focus-within="true"], [data-focused="true"]):not([aria-expanded="true"]):not([data-open="true"]):not(:has([aria-expanded="true"], [data-open="true"])),
+  &:is(:focus-visible, [data-focus-visible="true"], [data-active="true"]):not([aria-expanded="true"]):not([data-open="true"]):not(:has([aria-expanded="true"], [data-open="true"])) {
+    @apply focus-outline;
+  }
+
+  &[data-invalid="true"],
+  &[aria-invalid="true"],
+  &:has([aria-invalid="true"], [data-invalid="true"]) {
+    --liquid-glass-outline-color: var(--color-field-border-invalid);
+  }
+
+  &[data-disabled="true"],
+  &[aria-disabled="true"],
+  &:has(input:disabled, textarea:disabled) {
+    @apply status-disabled;
+  }
+}
+
+.glass-input-shell,
+.liquid-glass-input-shell {
+  display: inline-grid;
+  min-width: 0;
+}

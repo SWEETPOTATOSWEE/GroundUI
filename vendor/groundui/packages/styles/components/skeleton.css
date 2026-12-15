@@ -1,0 +1,37 @@
+.skeleton {
+  @apply pointer-events-none relative overflow-hidden shape-squircle shape-radius-compact bg-surface-tertiary/70;
+}
+
+/* TODO: Skeleton with parent are not visible */
+
+/* Animation types */
+.skeleton--shimmer {
+  &::after {
+    @apply absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-surface-tertiary to-transparent content-[''];
+  }
+
+  /* When applied to a parent container with multiple skeletons */
+  &:has(.skeleton) {
+    &::after {
+      content: none;
+    }
+    &::before {
+      @apply absolute inset-0 -translate-x-full content-[''];
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.5) 50%,
+        transparent 100%
+      );
+      z-index: 10;
+      pointer-events: none;
+      /* Use mix-blend-mode to only show over skeleton elements */
+      mix-blend-mode: overlay;
+    }
+    & .skeleton {
+      &::after {
+        content: none;
+      }
+    }
+  }
+}

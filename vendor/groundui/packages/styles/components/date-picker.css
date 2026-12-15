@@ -1,0 +1,60 @@
+/* ==========================================================================
+   DatePicker - Date selection trigger and popover container
+   ========================================================================== */
+
+.date-picker {
+  @apply inline-flex flex-col gap-1;
+
+  .date-input-group__suffix,
+  .date-input-group__prefix {
+    @apply pointer-events-auto;
+  }
+}
+
+.date-picker__trigger {
+  @apply inline-flex w-full items-center shape-pill p-1 text-sm no-highlight;
+
+  cursor: var(--cursor-interactive);
+
+  &:focus-visible:not(:active):not([data-pressed="true"]):not(:where(.date-input-group *)):not([data-focused]):not([aria-expanded="true"]):not([data-open="true"]):not(.date-picker__trigger--ghost, .date-picker__trigger--glass, .date-picker__trigger--liquid-glass),
+  &[data-focus-visible="true"]:not(:active):not([data-pressed="true"]):not(:where(.date-input-group *)):not([aria-expanded="true"]):not([data-open="true"]):not(.date-picker__trigger--ghost, .date-picker__trigger--glass, .date-picker__trigger--liquid-glass) {
+    @apply status-focused;
+  }
+
+  &.date-picker__trigger--ghost:not(:active):not([data-pressed="true"]):not(:where(.date-input-group *)):is(:focus-visible, [data-focus-visible="true"]):not([aria-expanded="true"]):not([data-open="true"]) {
+    @apply focus-outline;
+  }
+
+  &:disabled,
+  &[data-disabled="true"],
+  &[aria-disabled="true"] {
+    @apply status-disabled;
+  }
+}
+
+.date-picker__trigger-indicator {
+  @apply inline-flex size-4 items-center justify-center text-field-placeholder;
+}
+
+.date-picker__popover {
+  @apply w-fit origin-(--trigger-anchor-point) scrollbar-none overflow-y-auto overscroll-contain bg-overlay p-3;
+
+  &:not([data-trigger-variant="ghost"]):is([data-trigger-variant="secondary"], .glass-surface, .liquid-glass-surface) { box-shadow: var(--overlay-shadow); }
+  &:not([data-trigger-variant="ghost"]):not([data-trigger-variant="secondary"]):not(.glass-surface, .liquid-glass-surface) { box-shadow: var(--primary-overlay-shadow); }
+  @apply shape-squircle shape-radius-modal;
+
+  &:focus-visible:not([data-focused]),
+  &[data-focus-visible="true"] {
+    @apply outline-none;
+  }
+
+  &[data-exiting="true"] {
+    /* Stays non-interactive while closing, even if the exit animation is interrupted. */
+    @apply pointer-events-none;
+  }
+}
+
+.date-picker__popover .calendar__nav-button-icon,
+.date-picker__popover .range-calendar__nav-button-icon {
+  @apply rotate-0;
+}

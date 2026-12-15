@@ -1,0 +1,538 @@
+{
+  "name": "@groundui/react",
+  "version": "3.2.6",
+  "description": "🚀 Beautiful and modern React UI library built with Tailwind CSS 4.0.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "author": "GroundUI <support@groundui.com>",
+  "homepage": "https://groundui.com",
+  "keywords": [
+    "next",
+    "next ui",
+    "ground ui",
+    "components",
+    "modern components",
+    "react components",
+    "react ui"
+  ],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./styles": {
+      "style": "./dist/styles.css",
+      "default": "./dist/styles.css"
+    },
+    "./accordion": {
+      "types": "./dist/components/accordion/index.d.ts",
+      "import": "./dist/components/accordion/index.js",
+      "default": "./dist/components/accordion/index.js"
+    },
+    "./alert": {
+      "types": "./dist/components/alert/index.d.ts",
+      "import": "./dist/components/alert/index.js",
+      "default": "./dist/components/alert/index.js"
+    },
+    "./alert-dialog": {
+      "types": "./dist/components/alert-dialog/index.d.ts",
+      "import": "./dist/components/alert-dialog/index.js",
+      "default": "./dist/components/alert-dialog/index.js"
+    },
+    "./autocomplete": {
+      "types": "./dist/components/autocomplete/index.d.ts",
+      "import": "./dist/components/autocomplete/index.js",
+      "default": "./dist/components/autocomplete/index.js"
+    },
+    "./avatar": {
+      "types": "./dist/components/avatar/index.d.ts",
+      "import": "./dist/components/avatar/index.js",
+      "default": "./dist/components/avatar/index.js"
+    },
+    "./avatar-group": {
+      "types": "./dist/components/avatar-group/index.d.ts",
+      "import": "./dist/components/avatar-group/index.js",
+      "default": "./dist/components/avatar-group/index.js"
+    },
+    "./badge": {
+      "types": "./dist/components/badge/index.d.ts",
+      "import": "./dist/components/badge/index.js",
+      "default": "./dist/components/badge/index.js"
+    },
+    "./breadcrumbs": {
+      "types": "./dist/components/breadcrumbs/index.d.ts",
+      "import": "./dist/components/breadcrumbs/index.js",
+      "default": "./dist/components/breadcrumbs/index.js"
+    },
+    "./button": {
+      "types": "./dist/components/button/index.d.ts",
+      "import": "./dist/components/button/index.js",
+      "default": "./dist/components/button/index.js"
+    },
+    "./button-group": {
+      "types": "./dist/components/button-group/index.d.ts",
+      "import": "./dist/components/button-group/index.js",
+      "default": "./dist/components/button-group/index.js"
+    },
+    "./calendar": {
+      "types": "./dist/components/calendar/index.d.ts",
+      "import": "./dist/components/calendar/index.js",
+      "default": "./dist/components/calendar/index.js"
+    },
+    "./calendar-year-picker": {
+      "types": "./dist/components/calendar-year-picker/index.d.ts",
+      "import": "./dist/components/calendar-year-picker/index.js",
+      "default": "./dist/components/calendar-year-picker/index.js"
+    },
+    "./card": {
+      "types": "./dist/components/card/index.d.ts",
+      "import": "./dist/components/card/index.js",
+      "default": "./dist/components/card/index.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/checkbox/index.d.ts",
+      "import": "./dist/components/checkbox/index.js",
+      "default": "./dist/components/checkbox/index.js"
+    },
+    "./checkbox-group": {
+      "types": "./dist/components/checkbox-group/index.d.ts",
+      "import": "./dist/components/checkbox-group/index.js",
+      "default": "./dist/components/checkbox-group/index.js"
+    },
+    "./chip": {
+      "types": "./dist/components/chip/index.d.ts",
+      "import": "./dist/components/chip/index.js",
+      "default": "./dist/components/chip/index.js"
+    },
+    "./close-button": {
+      "types": "./dist/components/close-button/index.d.ts",
+      "import": "./dist/components/close-button/index.js",
+      "default": "./dist/components/close-button/index.js"
+    },
+    "./color-area": {
+      "types": "./dist/components/color-area/index.d.ts",
+      "import": "./dist/components/color-area/index.js",
+      "default": "./dist/components/color-area/index.js"
+    },
+    "./color-field": {
+      "types": "./dist/components/color-field/index.d.ts",
+      "import": "./dist/components/color-field/index.js",
+      "default": "./dist/components/color-field/index.js"
+    },
+    "./color-input-group": {
+      "types": "./dist/components/color-input-group/index.d.ts",
+      "import": "./dist/components/color-input-group/index.js",
+      "default": "./dist/components/color-input-group/index.js"
+    },
+    "./color-picker": {
+      "types": "./dist/components/color-picker/index.d.ts",
+      "import": "./dist/components/color-picker/index.js",
+      "default": "./dist/components/color-picker/index.js"
+    },
+    "./color-slider": {
+      "types": "./dist/components/color-slider/index.d.ts",
+      "import": "./dist/components/color-slider/index.js",
+      "default": "./dist/components/color-slider/index.js"
+    },
+    "./color-swatch": {
+      "types": "./dist/components/color-swatch/index.d.ts",
+      "import": "./dist/components/color-swatch/index.js",
+      "default": "./dist/components/color-swatch/index.js"
+    },
+    "./color-swatch-picker": {
+      "types": "./dist/components/color-swatch-picker/index.d.ts",
+      "import": "./dist/components/color-swatch-picker/index.js",
+      "default": "./dist/components/color-swatch-picker/index.js"
+    },
+    "./date-field": {
+      "types": "./dist/components/date-field/index.d.ts",
+      "import": "./dist/components/date-field/index.js",
+      "default": "./dist/components/date-field/index.js"
+    },
+    "./date-input-group": {
+      "types": "./dist/components/date-input-group/index.d.ts",
+      "import": "./dist/components/date-input-group/index.js",
+      "default": "./dist/components/date-input-group/index.js"
+    },
+    "./date-picker": {
+      "types": "./dist/components/date-picker/index.d.ts",
+      "import": "./dist/components/date-picker/index.js",
+      "default": "./dist/components/date-picker/index.js"
+    },
+    "./date-range-picker": {
+      "types": "./dist/components/date-range-picker/index.d.ts",
+      "import": "./dist/components/date-range-picker/index.js",
+      "default": "./dist/components/date-range-picker/index.js"
+    },
+    "./description": {
+      "types": "./dist/components/description/index.d.ts",
+      "import": "./dist/components/description/index.js",
+      "default": "./dist/components/description/index.js"
+    },
+    "./disclosure": {
+      "types": "./dist/components/disclosure/index.d.ts",
+      "import": "./dist/components/disclosure/index.js",
+      "default": "./dist/components/disclosure/index.js"
+    },
+    "./disclosure-group": {
+      "types": "./dist/components/disclosure-group/index.d.ts",
+      "import": "./dist/components/disclosure-group/index.js",
+      "default": "./dist/components/disclosure-group/index.js"
+    },
+    "./drawer": {
+      "types": "./dist/components/drawer/index.d.ts",
+      "import": "./dist/components/drawer/index.js",
+      "default": "./dist/components/drawer/index.js"
+    },
+    "./dropdown": {
+      "types": "./dist/components/dropdown/index.d.ts",
+      "import": "./dist/components/dropdown/index.js",
+      "default": "./dist/components/dropdown/index.js"
+    },
+    "./empty-state": {
+      "types": "./dist/components/empty-state/index.d.ts",
+      "import": "./dist/components/empty-state/index.js",
+      "default": "./dist/components/empty-state/index.js"
+    },
+    "./error-message": {
+      "types": "./dist/components/error-message/index.d.ts",
+      "import": "./dist/components/error-message/index.js",
+      "default": "./dist/components/error-message/index.js"
+    },
+    "./field-error": {
+      "types": "./dist/components/field-error/index.d.ts",
+      "import": "./dist/components/field-error/index.js",
+      "default": "./dist/components/field-error/index.js"
+    },
+    "./fieldset": {
+      "types": "./dist/components/fieldset/index.d.ts",
+      "import": "./dist/components/fieldset/index.js",
+      "default": "./dist/components/fieldset/index.js"
+    },
+    "./form": {
+      "types": "./dist/components/form/index.d.ts",
+      "import": "./dist/components/form/index.js",
+      "default": "./dist/components/form/index.js"
+    },
+    "./header": {
+      "types": "./dist/components/header/index.d.ts",
+      "import": "./dist/components/header/index.js",
+      "default": "./dist/components/header/index.js"
+    },
+    "./input": {
+      "types": "./dist/components/input/index.d.ts",
+      "import": "./dist/components/input/index.js",
+      "default": "./dist/components/input/index.js"
+    },
+    "./input-group": {
+      "types": "./dist/components/input-group/index.d.ts",
+      "import": "./dist/components/input-group/index.js",
+      "default": "./dist/components/input-group/index.js"
+    },
+    "./input-otp": {
+      "types": "./dist/components/input-otp/index.d.ts",
+      "import": "./dist/components/input-otp/index.js",
+      "default": "./dist/components/input-otp/index.js"
+    },
+    "./kbd": {
+      "types": "./dist/components/kbd/index.d.ts",
+      "import": "./dist/components/kbd/index.js",
+      "default": "./dist/components/kbd/index.js"
+    },
+    "./label": {
+      "types": "./dist/components/label/index.d.ts",
+      "import": "./dist/components/label/index.js",
+      "default": "./dist/components/label/index.js"
+    },
+    "./link": {
+      "types": "./dist/components/link/index.d.ts",
+      "import": "./dist/components/link/index.js",
+      "default": "./dist/components/link/index.js"
+    },
+    "./list-box": {
+      "types": "./dist/components/list-box/index.d.ts",
+      "import": "./dist/components/list-box/index.js",
+      "default": "./dist/components/list-box/index.js"
+    },
+    "./list-box-item": {
+      "types": "./dist/components/list-box-item/index.d.ts",
+      "import": "./dist/components/list-box-item/index.js",
+      "default": "./dist/components/list-box-item/index.js"
+    },
+    "./list-box-section": {
+      "types": "./dist/components/list-box-section/index.d.ts",
+      "import": "./dist/components/list-box-section/index.js",
+      "default": "./dist/components/list-box-section/index.js"
+    },
+    "./menu": {
+      "types": "./dist/components/menu/index.d.ts",
+      "import": "./dist/components/menu/index.js",
+      "default": "./dist/components/menu/index.js"
+    },
+    "./menu-item": {
+      "types": "./dist/components/menu-item/index.d.ts",
+      "import": "./dist/components/menu-item/index.js",
+      "default": "./dist/components/menu-item/index.js"
+    },
+    "./menu-section": {
+      "types": "./dist/components/menu-section/index.d.ts",
+      "import": "./dist/components/menu-section/index.js",
+      "default": "./dist/components/menu-section/index.js"
+    },
+    "./meter": {
+      "types": "./dist/components/meter/index.d.ts",
+      "import": "./dist/components/meter/index.js",
+      "default": "./dist/components/meter/index.js"
+    },
+    "./modal": {
+      "types": "./dist/components/modal/index.d.ts",
+      "import": "./dist/components/modal/index.js",
+      "default": "./dist/components/modal/index.js"
+    },
+    "./number-field": {
+      "types": "./dist/components/number-field/index.d.ts",
+      "import": "./dist/components/number-field/index.js",
+      "default": "./dist/components/number-field/index.js"
+    },
+    "./pagination": {
+      "types": "./dist/components/pagination/index.d.ts",
+      "import": "./dist/components/pagination/index.js",
+      "default": "./dist/components/pagination/index.js"
+    },
+    "./popover": {
+      "types": "./dist/components/popover/index.d.ts",
+      "import": "./dist/components/popover/index.js",
+      "default": "./dist/components/popover/index.js"
+    },
+    "./progress-bar": {
+      "types": "./dist/components/progress-bar/index.d.ts",
+      "import": "./dist/components/progress-bar/index.js",
+      "default": "./dist/components/progress-bar/index.js"
+    },
+    "./progress-circle": {
+      "types": "./dist/components/progress-circle/index.d.ts",
+      "import": "./dist/components/progress-circle/index.js",
+      "default": "./dist/components/progress-circle/index.js"
+    },
+    "./rac": {
+      "types": "./dist/components/rac/index.d.ts",
+      "import": "./dist/components/rac/index.js",
+      "default": "./dist/components/rac/index.js"
+    },
+    "./radio": {
+      "types": "./dist/components/radio/index.d.ts",
+      "import": "./dist/components/radio/index.js",
+      "default": "./dist/components/radio/index.js"
+    },
+    "./radio-group": {
+      "types": "./dist/components/radio-group/index.d.ts",
+      "import": "./dist/components/radio-group/index.js",
+      "default": "./dist/components/radio-group/index.js"
+    },
+    "./range-calendar": {
+      "types": "./dist/components/range-calendar/index.d.ts",
+      "import": "./dist/components/range-calendar/index.js",
+      "default": "./dist/components/range-calendar/index.js"
+    },
+    "./scroll-shadow": {
+      "types": "./dist/components/scroll-shadow/index.d.ts",
+      "import": "./dist/components/scroll-shadow/index.js",
+      "default": "./dist/components/scroll-shadow/index.js"
+    },
+    "./search-field": {
+      "types": "./dist/components/search-field/index.d.ts",
+      "import": "./dist/components/search-field/index.js",
+      "default": "./dist/components/search-field/index.js"
+    },
+    "./select": {
+      "types": "./dist/components/select/index.d.ts",
+      "import": "./dist/components/select/index.js",
+      "default": "./dist/components/select/index.js"
+    },
+    "./separator": {
+      "types": "./dist/components/separator/index.d.ts",
+      "import": "./dist/components/separator/index.js",
+      "default": "./dist/components/separator/index.js"
+    },
+    "./skeleton": {
+      "types": "./dist/components/skeleton/index.d.ts",
+      "import": "./dist/components/skeleton/index.js",
+      "default": "./dist/components/skeleton/index.js"
+    },
+    "./slider": {
+      "types": "./dist/components/slider/index.d.ts",
+      "import": "./dist/components/slider/index.js",
+      "default": "./dist/components/slider/index.js"
+    },
+    "./spinner": {
+      "types": "./dist/components/spinner/index.d.ts",
+      "import": "./dist/components/spinner/index.js",
+      "default": "./dist/components/spinner/index.js"
+    },
+    "./surface": {
+      "types": "./dist/components/surface/index.d.ts",
+      "import": "./dist/components/surface/index.js",
+      "default": "./dist/components/surface/index.js"
+    },
+    "./switch": {
+      "types": "./dist/components/switch/index.d.ts",
+      "import": "./dist/components/switch/index.js",
+      "default": "./dist/components/switch/index.js"
+    },
+    "./switch-group": {
+      "types": "./dist/components/switch-group/index.d.ts",
+      "import": "./dist/components/switch-group/index.js",
+      "default": "./dist/components/switch-group/index.js"
+    },
+    "./table": {
+      "types": "./dist/components/table/index.d.ts",
+      "import": "./dist/components/table/index.js",
+      "default": "./dist/components/table/index.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/tabs/index.d.ts",
+      "import": "./dist/components/tabs/index.js",
+      "default": "./dist/components/tabs/index.js"
+    },
+    "./tag": {
+      "types": "./dist/components/tag/index.d.ts",
+      "import": "./dist/components/tag/index.js",
+      "default": "./dist/components/tag/index.js"
+    },
+    "./tag-group": {
+      "types": "./dist/components/tag-group/index.d.ts",
+      "import": "./dist/components/tag-group/index.js",
+      "default": "./dist/components/tag-group/index.js"
+    },
+    "./textarea": {
+      "types": "./dist/components/textarea/index.d.ts",
+      "import": "./dist/components/textarea/index.js",
+      "default": "./dist/components/textarea/index.js"
+    },
+    "./textfield": {
+      "types": "./dist/components/textfield/index.d.ts",
+      "import": "./dist/components/textfield/index.js",
+      "default": "./dist/components/textfield/index.js"
+    },
+    "./time-field": {
+      "types": "./dist/components/time-field/index.d.ts",
+      "import": "./dist/components/time-field/index.js",
+      "default": "./dist/components/time-field/index.js"
+    },
+    "./time-picker": {
+      "types": "./dist/components/time-picker/index.d.ts",
+      "import": "./dist/components/time-picker/index.js",
+      "default": "./dist/components/time-picker/index.js"
+    },
+    "./toast": {
+      "types": "./dist/components/toast/index.d.ts",
+      "import": "./dist/components/toast/index.js",
+      "default": "./dist/components/toast/index.js"
+    },
+    "./toggle-button": {
+      "types": "./dist/components/toggle-button/index.d.ts",
+      "import": "./dist/components/toggle-button/index.js",
+      "default": "./dist/components/toggle-button/index.js"
+    },
+    "./toggle-button-group": {
+      "types": "./dist/components/toggle-button-group/index.d.ts",
+      "import": "./dist/components/toggle-button-group/index.js",
+      "default": "./dist/components/toggle-button-group/index.js"
+    },
+    "./toolbar": {
+      "types": "./dist/components/toolbar/index.d.ts",
+      "import": "./dist/components/toolbar/index.js",
+      "default": "./dist/components/toolbar/index.js"
+    },
+    "./tooltip": {
+      "types": "./dist/components/tooltip/index.d.ts",
+      "import": "./dist/components/tooltip/index.js",
+      "default": "./dist/components/tooltip/index.js"
+    },
+    "./typography": {
+      "types": "./dist/components/typography/index.d.ts",
+      "import": "./dist/components/typography/index.js",
+      "default": "./dist/components/typography/index.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/groundui-inc/groundui.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/groundui-inc/groundui/issues"
+  },
+  "scripts": {
+    "dev": "rollup -c rollup.config.mjs --watch",
+    "build": "node scripts/build.mjs --tsc",
+    "build:fast": "node scripts/build.mjs",
+    "add:component": "node scripts/add-component.mjs",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:jsdom": "vitest run --project react-jsdom",
+    "test:browser": "vitest run --project react-browser",
+    "test:coverage": "vitest run --coverage --project react-jsdom",
+    "test:changed": "vitest related --changed --project react-jsdom",
+    "prepack": "clean-package && node scripts/update-exports.mjs",
+    "postpack": "clean-package restore"
+  },
+  "clean-package": "./clean-package.config.json",
+  "dependencies": {
+    "@groundui/styles": "*",
+    "@radix-ui/react-avatar": "1.2.6",
+    "@react-stately/utils": "3.12.1",
+    "@react-types/color": "3.2.0",
+    "@react-types/shared": "3.36.1",
+    "input-otp": "1.5.0",
+    "motion": "^12.24.11",
+    "tailwind-variants": "3.3.1"
+  },
+  "devDependencies": {
+    "@groundui/standard": "*",
+    "@iconify/react": "6.0.2",
+    "@internationalized/date": "3.12.4",
+    "@react-aria/ssr": "3.10.1",
+    "@react-aria/utils": "3.34.1",
+    "@react-stately/data": "3.16.1",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/fs-extra": "11.0.4",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "@vitest/coverage-v8": "4.1.11",
+    "fs-extra": "11.4.0",
+    "jsdom": "30.0.1",
+    "react": "19.3.0",
+    "react-aria": "3.52.1",
+    "react-aria-components": "1.21.1",
+    "react-dom": "19.3.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3",
+    "vitest": "4.1.11"
+  },
+  "peerDependencies": {
+    "@internationalized/date": "^3.12.4",
+    "@react-aria/ssr": "^3.10.1",
+    "@react-aria/utils": "^3.34.1",
+    "react": ">=19.0.0",
+    "react-aria": "^3.52.1",
+    "react-aria-components": "^1.21.1",
+    "react-dom": ">=19.0.0",
+    "tailwindcss": ">=4.0.0"
+  }
+}

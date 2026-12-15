@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Meter - A quantity indicator within a known range
+   ========================================================================== */
+
+/* Base styles */
+.meter {
+  @apply grid w-full gap-1;
+  grid-template-areas:
+    "label output"
+    "track track";
+  grid-template-columns: 1fr auto;
+
+  /* Default color tokens (accent) */
+  --meter-fill: var(--accent);
+
+  [data-slot="label"] {
+    @apply w-fit text-sm font-medium;
+
+    grid-area: label;
+  }
+
+  .meter__output {
+    @apply text-sm font-medium tabular-nums;
+
+    grid-area: output;
+  }
+
+  .meter__track {
+    @apply relative overflow-hidden shape-pill bg-default;
+
+    grid-area: track;
+
+    /* Default height (matches --md) */
+    @apply h-2;
+  }
+
+  .meter__fill {
+    @apply absolute start-0 top-0 h-full shape-pill;
+
+    background-color: var(--meter-fill);
+  }
+
+  /* Disabled state */
+  &:disabled,
+  &[data-disabled="true"],
+  &[aria-disabled="true"] {
+    @apply status-disabled;
+
+    [data-slot="label"] {
+      @apply opacity-100;
+    }
+  }
+}
+
+/* ==========================================================================
+   Size variants
+   ========================================================================== */
+
+.meter--sm {
+  .meter__track {
+    @apply h-1 shape-pill;
+  }
+
+  .meter__fill {
+    @apply shape-pill;
+  }
+}
+
+.meter--lg {
+  .meter__track {
+    @apply h-3 shape-pill;
+  }
+
+  .meter__fill {
+    @apply shape-pill;
+  }
+}
+
+/* ==========================================================================
+   Color variants
+   ========================================================================== */
+
+.meter--default {
+  --meter-fill: var(--default-foreground);
+}
+
+.meter--accent {
+  --meter-fill: var(--accent);
+}
+
+.meter--success {
+  --meter-fill: var(--success);
+}
+
+.meter--warning {
+  --meter-fill: var(--warning);
+}
+
+.meter--danger {
+  --meter-fill: var(--danger);
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./*"],
+      "@groundui/react": ["../vendor/groundui/packages/react/src/index.ts"],
+      "@groundui/react/*": ["../vendor/groundui/packages/react/src/components/*/index.ts"],
+      "@groundui/styles": ["../vendor/groundui/packages/styles/src/index.ts"],
+      "@groundui/styles/components/*": ["../vendor/groundui/packages/styles/src/components/*/index.ts"]
+    }
+  }
+}

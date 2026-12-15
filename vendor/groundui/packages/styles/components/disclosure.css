@@ -1,0 +1,48 @@
+/* Base disclosure styles */
+.disclosure {
+  @apply relative;
+}
+
+.accordion__heading {
+  @apply flex;
+}
+
+.disclosure__trigger {
+  cursor: var(--cursor-interactive);
+  @apply inline-block no-highlight;
+
+  /* Focus state */
+  &:focus-visible:not([data-focused]),
+  &[data-focus-visible="true"] {
+    @apply status-focused;
+  }
+
+  /* Disabled state */
+  &:disabled,
+  &[aria-disabled="true"] {
+    @apply status-disabled;
+  }
+}
+
+.disclosure__indicator {
+  @apply ms-auto size-4 shrink-0 text-inherit;
+
+  /* Expanded state for indicator rotation */
+  &[data-expanded="true"] {
+    @apply -rotate-180;
+  }
+}
+
+.disclosure__content {
+  opacity: 0;
+  height: var(--disclosure-panel-height);
+  overflow: clip;
+
+  &[data-expanded="true"] {
+    opacity: 1;
+  }
+}
+
+.disclosure__body {
+  @apply p-2;
+}

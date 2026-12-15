@@ -1,0 +1,419 @@
+/* Base tabs component */
+.tabs {
+  @apply flex gap-2;
+
+  --tab-h: 2rem;
+  --tabs-container-h: calc(var(--tab-h) + 0.5rem);
+
+  /* Orientation styles */
+  &[data-orientation="horizontal"] {
+    @apply flex-col;
+  }
+
+  &[data-orientation="vertical"] {
+    @apply flex-row;
+  }
+}
+
+/* Tab list container */
+.tabs__list-container {
+  @apply relative;
+
+  &:not(.tabs__list-container--ghost) { @apply bg-default; }
+
+  @apply shape-pill;
+
+  /* In vertical orientation, the container is a column rather than a horizontal capsule */
+  &:has([data-orientation="vertical"]) {
+    @apply shape-squircle shape-radius-surface-sm;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* Vertical scroller fills the container height so overflow detection
+     engages when the wrapper height is constrained (e.g. h-[240px]) */
+  > .tabs__list-container__scroller[data-orientation="vertical"] {
+    @apply h-full;
+  }
+
+  /* Overflow chevron buttons */
+  > .tabs__list-container__scroll-prev,
+  > .tabs__list-container__scroll-next {
+    @apply absolute z-2 hidden size-4 cursor-(--cursor-interactive) items-center justify-center shape-circle border-0 bg-transparent p-0 text-foreground outline-none;
+
+    @media (hover: hover) {
+      &:hover {
+        @apply opacity-70;
+      }
+    }
+
+    &:focus-visible {
+      @apply status-focused;
+    }
+  }
+
+  /* Chevron position - horizontal orientation */
+  &:has([data-orientation="horizontal"]) {
+    > .tabs__list-container__scroll-prev {
+      @apply start-1 top-1/2 -translate-y-1/2;
+    }
+
+    > .tabs__list-container__scroll-next {
+      @apply end-1 top-1/2 -translate-y-1/2;
+    }
+
+    > .tabs__list-container__scroll-prev,
+    > .tabs__list-container__scroll-next {
+      @apply rtl:rotate-180;
+    }
+  }
+
+  /* Chevron position - vertical orientation */
+  &:has([data-orientation="vertical"]) {
+    > .tabs__list-container__scroll-prev {
+      @apply top-1 left-1/2 -translate-x-1/2;
+    }
+
+    > .tabs__list-container__scroll-next {
+      @apply bottom-1 left-1/2 -translate-x-1/2;
+    }
+  }
+
+  /* Show chevrons only when ScrollShadow reports scrolling is possible */
+  &:has(
+      > :is(
+        [data-left-scroll="true"],
+        [data-left-right-scroll="true"],
+        [data-top-scroll="true"],
+        [data-top-bottom-scroll="true"]
+      )
+    )
+    > .tabs__list-container__scroll-prev {
+    @apply inline-flex;
+  }
+
+  &:has(
+      > :is(
+        [data-right-scroll="true"],
+        [data-left-right-scroll="true"],
+        [data-bottom-scroll="true"],
+        [data-top-bottom-scroll="true"]
+      )
+    )
+    > .tabs__list-container__scroll-next {
+    @apply inline-flex;
+  }
+}
+
+/* Tab list */
+.tabs__list {
+  @apply relative inline-flex p-1;
+  isolation: isolate;
+  overflow: clip;
+
+  /* Horizontal orientation - grow with content so ScrollShadow can detect overflow */
+  &[data-orientation="horizontal"] {
+    @apply w-max min-w-full flex-row;
+  }
+
+  /* Vertical orientation */
+  &[data-orientation="vertical"] {
+    @apply flex-col gap-1;
+
+    .tabs__tab {
+      @apply min-w-20;
+    }
+  }
+}
+
+/* Individual tab */
+.tabs__tab {
+  @apply relative flex h-8 w-full items-center justify-center px-4 text-center text-sm font-medium text-muted outline-none no-highlight;
+  border-radius: var(--shape-radius-pill);
+  corner-shape: round;
+
+
+  /* Height adaptations */
+  &:is(.h-7, [class*="h-7"]) {
+    --tab-h: 1.75rem;
+  }
+
+  &:is(.h-8, [class*="h-8"]) {
+    --tab-h: 2rem;
+  }
+
+  cursor: var(--cursor-interactive);
+
+  /* Selected state */
+  &[data-selected="true"] {
+    @apply text-segment-foreground;
+
+    /* Hide separator on the selected tab and the one following it */
+    .tabs__separator,
+    & + .tabs__tab .tabs__separator {
+      @apply opacity-0;
+    }
+  }
+
+  /* Disabled state */
+  &:disabled,
+  &[data-disabled="true"],
+  &[aria-disabled="true"] {
+    @apply status-disabled;
+  }
+
+  /* Hover states - both approaches for compatibility */
+  @media (hover: hover) {
+    &:not([data-selected="true"]):not([data-disabled="true"]):hover,
+    &[data-hovered="true"]:not([data-selected="true"]):not([data-disabled="true"]) {
+      @apply opacity-70;
+    }
+  }
+
+  /* Focus states - comprehensive fallback */
+  &:not(.tabs__tab--ghost):focus-visible:not([data-focused]),
+  &:not(.tabs__tab--ghost)[data-focus-visible="true"] {
+    @apply status-focused;
+  }
+  &:is(.tabs__tab--ghost):focus-visible { @apply focus-outline; }
+  --shape-engine-kind: pill
+}
+
+/* Glass tabs keep their labels and indicator inside one animated list surface. */
+.tabs__tab-content {
+  position: relative;
+  display: flex;
+  width: max-content;
+  min-height: 100%;
+  align-items: center;
+  justify-content: center;
+  @apply px-4;
+  transform-origin: center;
+}
+
+/* Tab content alignment - center is the default, handled by .tabs__tab.
+   Scoped to the direct child holding the tab list (the list container, or the
+   list itself when Tabs.ListContainer is omitted) so a nested Tabs inside a
+   panel keeps its own alignment. */
+.tabs--align-start > :is(.tabs__list-container, .tabs__list) .tabs__tab {
+  @apply justify-start text-start;
+}
+
+.tabs--align-end > :is(.tabs__list-container, .tabs__list) .tabs__tab {
+  @apply justify-end text-end;
+}
+
+/* Tab separator */
+.tabs__separator {
+  @apply pointer-events-none absolute shape-pill bg-muted/25;
+  z-index: -2;
+
+  /* Horizontal tabs - vertical separator */
+  .tabs__list[data-orientation="horizontal"] & {
+    @apply start-0 top-1/4 h-1/2 w-px;
+  }
+
+  /* Vertical tabs - horizontal separator */
+  .tabs__list[data-orientation="vertical"] & {
+    @apply start-[5%] top-0 h-px w-[90%];
+  }
+}
+
+/* Tab panel */
+.tabs__panel {
+  @apply w-full p-2 outline-none;
+  &[data-exiting="true"] {
+    @apply absolute start-0 top-0 w-full;
+  }
+
+  /* Orientation spacing */
+  &[data-orientation="horizontal"] {
+    @apply mt-4;
+  }
+
+  &[data-orientation="vertical"] {
+    @apply ms-4;
+  }
+}
+
+/* Tab indicator - React Aria's SelectionIndicator */
+.tabs__indicator {
+  @apply absolute start-0 top-0 size-full shape-pill;
+  background-color: var(--segment);
+  &:not(.tabs__indicator--ghost) { box-shadow: var(--surface-shadow); }
+
+  z-index: -1;
+}
+
+/* ==========================================================================
+   Secondary Variant
+   ========================================================================== */
+
+.tabs--secondary {
+  /* Container - flat, no pill. Underline on container (not list) so it stays
+     stable when the inner list scrolls horizontally inside the ScrollShadow. */
+  > .tabs__list-container {
+    @apply shape-none bg-transparent;
+
+    /* Tab list - remove padding */
+    .tabs__list {
+      @apply p-0;
+    }
+
+    /* Hide separators in secondary variant */
+    .tabs__separator {
+      @apply hidden;
+    }
+
+    /* Tab - adjust for secondary variant */
+    .tabs__tab {
+      @apply shape-none;
+
+      /* Selected state - use text-foreground */
+      &[data-selected="true"] {
+        @apply text-foreground;
+      }
+    }
+
+    /* Tab indicator - line style */
+    .tabs__indicator {
+      @apply shape-none bg-accent shadow-none;
+      filter: none;
+
+    }
+  }
+
+  /* Horizontal orientation - bottom border + bottom line indicator */
+  &[data-orientation="horizontal"] > .tabs__list-container {
+    @apply border-b border-border;
+
+    .tabs__indicator {
+      @apply top-auto bottom-0 h-0.5;
+    }
+  }
+
+  /* Vertical orientation - left border + left line indicator */
+  &[data-orientation="vertical"] > .tabs__list-container {
+    @apply border-s border-border;
+
+    .tabs__indicator {
+      @apply start-0 top-0 h-full w-0.5;
+    }
+  }
+}
+
+/* Glass belongs to the tab list surface and tab text. */
+.tabs--glass,
+.tabs--liquid-glass {
+  color: var(--surface-foreground);
+
+  .tabs__list[data-orientation="horizontal"] {
+    width: max-content;
+    min-width: 100%;
+    /* A moving SelectionIndicator must not become scrollable content. The
+       list box still grows to fit real tabs when there are too many. */
+    overflow: clip;
+  }
+
+  .tabs__tab {
+    width: auto;
+    flex: 1 0 auto;
+    @apply px-0;
+    color: var(--surface-foreground);
+
+    &[data-selected="true"] {
+      color: var(--surface-foreground);
+    }
+  }
+}
+
+.tabs--glass > .tabs__list-container {
+  background-color: transparent;
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--glass-shadow);
+}
+
+.tabs--liquid-glass > .tabs__list-container {
+  background-color: var(--liquid-glass-background);
+}
+
+/* ==========================================================================
+   No-Scroll Option: Bounded container with responsive icon-only collapse
+   ========================================================================== */
+
+.tabs--no-scroll {
+  @apply w-full max-w-full;
+
+  /* Disallow container overflow and hide scroll shadows/chevrons */
+  .tabs__list-container {
+    @apply w-full max-w-full overflow-hidden;
+
+    > .tabs__list-container__scroll-prev,
+    > .tabs__list-container__scroll-next {
+      display: none !important;
+    }
+  }
+
+  .tabs__list {
+    @apply w-full min-w-0 flex-row justify-between;
+  }
+
+  .tabs__tab {
+    @apply min-w-0;
+  }
+
+  .tabs__tab-icon {
+    @apply shrink-0 inline-flex items-center justify-center;
+  }
+
+  .tabs__tab-label {
+    @apply truncate;
+  }
+
+  /* When container space is insufficient and tabs collapse */
+  &[data-collapsed="true"],
+  &:has([data-collapsed="true"]),
+  .tabs__list-container[data-collapsed="true"],
+  .tabs__list[data-collapsed="true"] {
+    .tabs__tab:not([data-selected="true"]) {
+      @apply flex-initial w-8 min-w-8 max-w-8 px-0 shrink-0 justify-center;
+
+      .tabs__tab-label,
+      > :not(.tabs__tab-icon):not(svg):not(.tabs__indicator):not([data-slot="tabs-indicator"]) {
+        @apply sr-only;
+      }
+
+        .tabs__tab-content > :not(.tabs__tab-icon):not(svg):not(.tabs__indicator):not([data-slot="tabs-indicator"]) {
+          @apply sr-only;
+        }
+    }
+
+    .tabs__tab[data-selected="true"] {
+      @apply flex-1 min-w-0 px-2.5 gap-1.5 justify-center;
+
+      .tabs__tab-label,
+      > :not(.tabs__tab-icon):not(svg):not(.tabs__indicator):not([data-slot="tabs-indicator"]) {
+        @apply truncate text-xs font-semibold;
+      }
+
+        .tabs__tab-content > :not(.tabs__tab-icon):not(svg):not(.tabs__indicator):not([data-slot="tabs-indicator"]) {
+          @apply truncate text-xs font-semibold;
+        }
+    }
+  }
+
+  /* When container space is sufficient (uncollapsed) */
+  &:not([data-collapsed="true"]):not(:has([data-collapsed="true"])) {
+    .tabs__tab {
+      @apply flex-1 min-w-0 px-2.5 gap-1.5 justify-center;
+
+      .tabs__tab-label,
+      > :not(.tabs__tab-icon):not(svg):not(.tabs__indicator):not([data-slot="tabs-indicator"]) {
+        @apply truncate text-xs;
+      }
+    }
+  }
+}
+

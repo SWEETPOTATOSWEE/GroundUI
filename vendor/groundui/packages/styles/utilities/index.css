@@ -1,0 +1,313 @@
+/* Shared visible handle for sliders and switches. */
+@utility control-thumb-surface {
+  @apply shape-circle bg-accent-foreground;
+  box-shadow:
+    var(--slider-thumb-shadow-short, 0 1px 3px color-mix(in oklch, var(--black) 16%, transparent)),
+    var(--slider-thumb-shadow-wide, 0 0 12px color-mix(in oklch, var(--black) 12%, transparent));
+}
+
+@utility control-thumb-pressed {
+  scale: 1.1;
+  @media (prefers-reduced-motion: reduce) { scale: 1; }
+}
+
+/* === Focus Ring === */
+@property --focus-ring-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 2px;
+}
+
+@property --focus-ring-opacity {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@keyframes focus-ring-enter {
+  from { --focus-ring-width: 7px; --focus-ring-opacity: 0%; }
+  to { --focus-ring-width: 2px; --focus-ring-opacity: 100%; }
+}
+
+@utility focus-ring-motion {
+  animation: focus-ring-enter 380ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@utility focus-outline {
+  &:not([aria-expanded="true"]):not([data-open="true"]):not(:is([data-slot="date-picker-trigger"], [data-slot="date-range-picker-trigger"], [data-slot="time-picker-trigger"]):is(:active, [data-pressed="true"])):not(:has([aria-expanded="true"], [data-open="true"])):not(:has(:is([data-slot="date-picker-trigger"], [data-slot="date-range-picker-trigger"], [data-slot="time-picker-trigger"]):is(:active, [data-pressed="true"], :focus:not(:focus-visible):not([data-focus-visible="true"])))) {
+    @apply focus-ring-motion;
+    outline: var(--focus-ring-width) solid color-mix(in srgb, var(--focus) var(--focus-ring-opacity), transparent);
+    outline-offset: 0px;
+  }
+}
+
+@utility focus-ring {
+  &:not([aria-expanded="true"]):not([data-open="true"]):not(:has([aria-expanded="true"], [data-open="true"])) {
+    @apply ring-2 ring-focus ring-offset-0 ring-offset-background outline-none focus-ring-motion;
+    --tw-ring-offset-width: var(--ring-offset-width);
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(var(--focus-ring-width) + var(--tw-ring-offset-width)) color-mix(in srgb, var(--focus) var(--focus-ring-opacity), transparent);
+  }
+}
+
+@utility focus-field-ring {
+  &:not([aria-expanded="true"]):not([data-open="true"]):not(:has([aria-expanded="true"], [data-open="true"])):not(:has(:is([data-slot="date-picker-trigger"], [data-slot="date-range-picker-trigger"], [data-slot="time-picker-trigger"]):is(:active, [data-pressed="true"], :focus:not(:focus-visible):not([data-focus-visible="true"])))) {
+    @apply ring-2 ring-focus ring-offset-0 outline-none focus-ring-motion;
+    --tw-ring-offset-width: 0px;
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus) var(--focus-ring-opacity), transparent);
+  }
+}
+
+@utility invalid-field-ring {
+  /* Unfocused: show 1px outline */
+  @apply outline-1 outline-danger outline-solid;
+  --tw-ring-offset-width: 3px;
+
+  /* Focused: show 2px ring in danger color, remove outline */
+  &:focus,
+  &:focus-visible,
+  &[data-focused="true"],
+  &[data-focus-visible="true"],
+  &:focus-within,
+  &[data-focus-within="true"] {
+    @apply ring-2 ring-danger ring-offset-0;
+    --tw-ring-offset-width: 0px;
+  }
+}
+
+@utility no-highlight {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* === Semantic Shapes ===
+ * `--shape-engine-kind` is consumed by the app's shared geometry runtime.
+ * CSS corner shaping remains the first-paint fallback until the measured path
+ * is installed as `border-shape`.
+ */
+@property --shape-engine-kind {
+  syntax: "<custom-ident>";
+  inherits: false;
+  initial-value: none;
+}
+
+@property --shape-container-owner {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+:root,
+:host {
+  --shape-fallback-radius-scale: 0.7374;
+  --shape-rendered-corner-shape: round;
+}
+
+@supports (border-shape: path("M 0 0 L 10 0 L 10 10 Z") border-box) {
+  :root,
+  :host {
+    --shape-fallback-radius-scale: 1;
+    --shape-rendered-corner-shape: var(--shape-curve-squircle);
+  }
+}
+
+@utility shape-pill {
+  --shape-engine-kind: pill;
+  --shape-radius: var(--shape-radius-pill);
+  border-radius: var(--shape-radius);
+  corner-shape: round;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@utility shape-circle {
+  --shape-engine-kind: circle;
+  --shape-radius: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  corner-shape: round;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@utility shape-squircle {
+  --shape-engine-kind: squircle;
+  /* A shape without a radius utility must not inherit its parent's radius. */
+  --shape-radius: var(--shape-radius-control-md);
+  border-radius: calc(var(--droplet-radius, var(--shape-radius)) * var(--shape-fallback-radius-scale));
+  corner-shape: var(--shape-rendered-corner-shape, round);
+}
+
+@utility shape-none {
+  --shape-engine-kind: none;
+  --shape-radius: 0px;
+  border-radius: 0;
+  corner-shape: round;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@utility shape-inherit {
+  --shape-engine-kind: inherit;
+  border-radius: inherit;
+  corner-shape: inherit;
+  border-shape: inherit;
+}
+
+@utility shape-radius-compact {
+  --shape-radius: var(--shape-radius-compact);
+}
+
+@utility shape-radius-control-sm {
+  --shape-radius: var(--shape-radius-control-sm);
+}
+
+@utility shape-radius-control-md {
+  --shape-radius: var(--shape-radius-control-md);
+}
+
+@utility shape-radius-control-lg {
+  --shape-radius: var(--shape-radius-control-lg);
+}
+
+@utility shape-radius-surface-sm {
+  --shape-radius: var(--shape-radius-surface-sm);
+}
+
+@utility shape-radius-surface {
+  --shape-radius: var(--shape-radius-surface);
+}
+
+@utility shape-radius-overlay {
+  --shape-radius: var(--shape-radius-overlay);
+}
+
+@utility shape-radius-select-popup {
+  --shape-radius: var(--shape-radius-select-popup);
+}
+
+@utility shape-radius-modal {
+  --shape-radius: var(--shape-radius-modal);
+}
+
+/* Capture the resolved radius on a parent before a child overrides --shape-radius. */
+@utility shape-container {
+  --shape-container-owner: 1;
+  --shape-container-radius: var(--shape-radius, var(--shape-radius-surface));
+}
+
+@utility shape-concentric {
+  --shape-engine-kind: concentric;
+  --shape-radius: max(
+    0px,
+    calc(var(--shape-container-radius) * var(--shape-fallback-radius-scale) - var(--shape-inset, 0px))
+  );
+  border-radius: var(--shape-radius);
+  corner-shape: round;
+}
+
+@utility shape-inset-compact {
+  --shape-inset: 0.25rem;
+}
+
+@utility shape-inset-sm {
+  --shape-inset: 0.5rem;
+}
+
+@utility shape-inset-md {
+  --shape-inset: 0.75rem;
+}
+
+@utility shape-inset-lg {
+  --shape-inset: 1rem;
+}
+
+@utility shape-inset-select-popup {
+  --shape-inset: var(--shape-inset-select-popup);
+}
+
+/* Logical edge masks preserve RTL behavior for joined controls. */
+@utility shape-edge-inline-start {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+@utility shape-edge-inline-end {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+@utility shape-edge-block-start {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+@utility shape-edge-block-end {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+/**
+ * Widens the pressable area of a control smaller than the 24px minimum target size
+ * (WCAG 2.5.8) with a transparent centred overlay, leaving its size, its visible content
+ * and the surrounding layout untouched. The host must establish a containing block
+ * (`relative` or `absolute`), otherwise the overlay escapes to the nearest one.
+ */
+@utility touch-target {
+  &::after {
+    content: "";
+    @apply absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-1/2;
+  }
+}
+
+/* === Statuses === */
+@utility status-focused {
+  @apply focus-ring;
+}
+
+@utility status-focused-field {
+  @apply focus-field-ring;
+}
+
+@utility status-invalid-field {
+  @apply invalid-field-ring;
+}
+
+@utility status-disabled {
+  opacity: var(--disabled-opacity);
+  cursor: var(--cursor-disabled);
+  pointer-events: none;
+}
+
+@utility status-pending {
+  @apply pointer-events-none;
+}
+
+/* === Scrollbars (standards-only; apply per scroll slot in component CSS) === */
+@utility scrollbar {
+  scrollbar-width: var(--scrollbar-width);
+  scrollbar-color: var(--scrollbar-color);
+  scrollbar-gutter: var(--scrollbar-gutter);
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-gutter: auto;
+}
+
+@utility scrollbar-default {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+  scrollbar-gutter: auto;
+}
+
+/* Direct properties only — does not inherit none to nested scroll slots */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  scrollbar-color: auto;
+  scrollbar-gutter: auto;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

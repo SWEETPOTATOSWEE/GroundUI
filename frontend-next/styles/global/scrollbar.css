@@ -1,0 +1,210 @@
+/* ============================================================================
+   Scrollbar Styles
+   ========================================================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: calc(var(--shape-radius-compact) * var(--shape-fallback-radius-scale));
+  corner-shape: var(--shape-rendered-corner-shape, round);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+.event-modal-groundui-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb, #cbd5e1) transparent;
+}
+
+.event-modal-groundui-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.event-modal-groundui-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.event-modal-groundui-scroll::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #cbd5e1);
+  border-radius: var(--shape-radius-pill);
+  corner-shape: round;
+}
+
+.dark .event-modal-groundui-scroll::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #334155);
+}
+
+.event-modal-select-popover {
+  max-height: 250px;
+  overflow: hidden;
+}
+
+.event-modal-select-popover [data-slot="list-box"] {
+  max-height: 250px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb, #cbd5e1) transparent;
+}
+
+.event-modal-select-popover [data-slot="list-box-item"] {
+  min-width: 0;
+  padding-inline-end: 2rem;
+}
+
+.event-modal-select-popover [data-slot="list-box"]::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.event-modal-select-popover [data-slot="list-box"]::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.event-modal-select-popover [data-slot="list-box"]::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #cbd5e1);
+  border-radius: var(--shape-radius-pill);
+  corner-shape: round;
+}
+
+.dark .event-modal-select-popover [data-slot="list-box"]::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #334155);
+}
+
+/* --------------------------------------------------------------------------
+   Mail workspace — compact scrollbars (main, left rail, compose, popovers)
+   -------------------------------------------------------------------------- */
+
+.mail-workspace,
+.mail-workspace * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb, #cbd5e1) transparent;
+}
+
+.mail-workspace::-webkit-scrollbar,
+.mail-workspace *::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.mail-workspace::-webkit-scrollbar-track,
+.mail-workspace *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mail-workspace::-webkit-scrollbar-thumb,
+.mail-workspace *::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #cbd5e1);
+  border-radius: var(--shape-radius-pill);
+  corner-shape: round;
+}
+
+.mail-workspace::-webkit-scrollbar-thumb:hover,
+.mail-workspace *::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, #94a3b8);
+}
+
+.dark .mail-workspace,
+.dark .mail-workspace * {
+  scrollbar-color: var(--scrollbar-thumb, #334155) transparent;
+}
+
+.dark .mail-workspace::-webkit-scrollbar-thumb,
+.dark .mail-workspace *::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #334155);
+}
+
+.dark .mail-workspace::-webkit-scrollbar-thumb:hover,
+.dark .mail-workspace *::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, #475569);
+}
+
+/* Compact scrollbar utility for panels, AI Assistant, and portaled lists. */
+.compact-scrollbar,
+.mail-workspace-scroll,
+.ai-assistant-modal-scope,
+.ai-assistant-modal-scope * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb, #cbd5e1) transparent;
+}
+
+.compact-scrollbar::-webkit-scrollbar,
+.mail-workspace-scroll::-webkit-scrollbar,
+.ai-assistant-modal-scope::-webkit-scrollbar,
+.ai-assistant-modal-scope *::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.compact-scrollbar::-webkit-scrollbar-track,
+.mail-workspace-scroll::-webkit-scrollbar-track,
+.ai-assistant-modal-scope::-webkit-scrollbar-track,
+.ai-assistant-modal-scope *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.compact-scrollbar::-webkit-scrollbar-thumb,
+.mail-workspace-scroll::-webkit-scrollbar-thumb,
+.ai-assistant-modal-scope::-webkit-scrollbar-thumb,
+.ai-assistant-modal-scope *::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #cbd5e1);
+  border-radius: var(--shape-radius-pill);
+  corner-shape: round;
+}
+
+.compact-scrollbar::-webkit-scrollbar-thumb:hover,
+.mail-workspace-scroll::-webkit-scrollbar-thumb:hover,
+.ai-assistant-modal-scope::-webkit-scrollbar-thumb:hover,
+.ai-assistant-modal-scope *::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, #94a3b8);
+}
+
+.dark .compact-scrollbar,
+.dark .mail-workspace-scroll,
+.dark .ai-assistant-modal-scope,
+.dark .ai-assistant-modal-scope * {
+  scrollbar-color: var(--scrollbar-thumb, #334155) transparent;
+}
+
+.dark .compact-scrollbar::-webkit-scrollbar-thumb,
+.dark .mail-workspace-scroll::-webkit-scrollbar-thumb,
+.dark .ai-assistant-modal-scope::-webkit-scrollbar-thumb,
+.dark .ai-assistant-modal-scope *::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #334155);
+}
+
+.dark .compact-scrollbar::-webkit-scrollbar-thumb:hover,
+.dark .mail-workspace-scroll::-webkit-scrollbar-thumb:hover,
+.dark .ai-assistant-modal-scope::-webkit-scrollbar-thumb:hover,
+.dark .ai-assistant-modal-scope *::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, #475569);
+}
+
+/* TipTap Placeholder — extension sets data-placeholder + is-empty classes */
+.mail-compose-editor p.is-editor-empty:first-child::before,
+.mail-compose-editor p.is-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--muted, var(--field-placeholder, #94a3b8));
+}

@@ -1,0 +1,137 @@
+/* ==========================================================================
+   ColorPicker - Color selection component with popover
+   ========================================================================== */
+
+/* Base color-picker styles */
+.color-picker {
+  @apply inline-flex;
+}
+
+/* ==========================================================================
+   Trigger
+   ========================================================================== */
+
+.color-picker__trigger {
+  @apply inline-flex items-center gap-3 shape-pill text-sm no-highlight;
+
+  /* Cursor */
+  cursor: var(--cursor-interactive);
+
+  [data-slot="label"] {
+    cursor: var(--cursor-interactive);
+  }
+
+  /* Focus visible state */
+  &:focus-visible:not([data-focused]),
+  &[data-focus-visible="true"] {
+    @apply status-focused;
+  }
+
+  /* Disabled state */
+  &:disabled,
+  &[data-disabled="true"],
+  &[aria-disabled="true"] {
+    @apply status-disabled;
+  }
+}
+
+/* ==========================================================================
+   Popover
+   ========================================================================== */
+
+.color-picker__popover {
+  @apply w-64 max-w-[calc(100vw-2rem)] origin-(--trigger-anchor-point) scrollbar-none overflow-x-hidden overflow-y-auto overscroll-contain bg-overlay p-4;
+  &:not([data-trigger-variant="ghost"]):is([data-trigger-variant="secondary"], .glass-surface, .liquid-glass-surface) { box-shadow: var(--overlay-shadow); }
+  &:not([data-trigger-variant="ghost"]):not([data-trigger-variant="secondary"]):not(.glass-surface, .liquid-glass-surface) { box-shadow: var(--primary-overlay-shadow); }
+  @apply shape-squircle shape-radius-modal;
+  /* Content layout */
+  @apply flex flex-col gap-3;
+
+  /* Focus state */
+  &:focus-visible:not([data-focused]),
+  &[data-focus-visible="true"] {
+    @apply outline-none;
+  }
+  &[data-exiting="true"] {
+    /* Stays non-interactive while closing, even if the exit animation is interrupted. */
+    @apply pointer-events-none;
+  }
+}
+
+.color-picker__value-field,
+.color-picker__oklch-field {
+  @apply flex w-full min-w-0 flex-col gap-1;
+}
+
+.color-picker__popover .color-area {
+  max-width: none;
+}
+
+.color-picker__popover .color-slider[data-orientation="horizontal"] .color-slider__track {
+  background: transparent;
+  box-shadow: none;
+
+  &::before,
+  &::after {
+    display: none;
+  }
+
+  .color-slider__track-visual {
+    display: block;
+    position: absolute;
+    inset: 0 -0.625rem;
+    background:
+      var(--color-slider-gradient) center / calc(100% - 1.25rem) 100% no-repeat,
+      linear-gradient(var(--track-start-color), var(--track-start-color)) left / 0.625rem 100% no-repeat,
+      linear-gradient(var(--track-end-color), var(--track-end-color)) right / 0.625rem 100% no-repeat,
+      repeating-conic-gradient(#efefef 0% 25%, #f7f7f7 0% 50%) 50% / 16px 16px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  }
+}
+
+.color-picker__popover .color-slider[data-orientation="horizontal"] .color-slider__thumb,
+.color-picker__popover .color-area .color-area__thumb {
+  @apply size-5 border-2;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+
+  &[data-focus-visible="true"] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+.color-picker__value-field > label,
+.color-picker__oklch-field > legend {
+  @apply text-xs font-medium text-muted;
+}
+
+.color-picker__oklch-field {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.color-picker__oklch-channels {
+  @apply flex w-full flex-col gap-2;
+}
+
+.color-picker__oklch-channels .color-picker__channel {
+  @apply grid min-w-0 items-center gap-2 text-xs text-muted;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 4.5rem;
+}
+
+.color-picker__value-field .color-input-group {
+  @apply w-full;
+}
+
+.color-picker__oklch-field input[type="text"] {
+  @apply h-9 w-full min-w-0 shape-pill bg-default px-3 text-sm text-field-foreground outline-none;
+  &:focus-visible { @apply status-focused-field; }
+  &[aria-invalid="true"] { @apply outline-1 outline-solid outline-danger; }
+}
+
+
+.color-picker__oklch-field [role="alert"] {
+  @apply text-xs text-danger;
+}
+

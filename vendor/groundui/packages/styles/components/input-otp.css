@@ -1,0 +1,108 @@
+/* Base container */
+.input-otp {
+  @apply relative flex w-full items-center gap-2;
+
+  &[data-disabled="true"] {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
+
+/* Group - slots separated with gap */
+.input-otp__group {
+  @apply flex min-w-0 items-center gap-2;
+}
+
+/* Individual slot box - fully rounded, standalone */
+.input-otp__slot {
+  @apply relative flex h-10 w-9.5 min-w-0 flex-1 items-center justify-center text-field-foreground shape-squircle shape-radius-control-lg text-sm font-semibold outline-none;
+}
+
+.input-otp__slot:where(:not(.glass-field, .liquid-glass-field, .input-otp__slot--ghost)) {
+  @apply border bg-field shadow-field;
+  border-width: var(--border-width-field);
+  border-color: var(--field-border);
+
+  /* Hover */
+  @media (hover: hover) {
+    &:hover:not([data-active="true"]),
+    &[data-hovered="true"]:not([data-active="true"]) {
+      @apply bg-field-hover;
+      border-color: var(--field-border-hover);
+    }
+  }
+
+  /* Active/Focus */
+  &[data-active="true"] {
+    @apply z-10 bg-field-focus status-focused-field;
+  }
+
+  /* Filled */
+  &[data-filled="true"] {
+    @apply bg-field-focus;
+  }
+
+  /* Disabled */
+  &[data-disabled="true"] {
+    @apply status-disabled;
+  }
+
+  /* Invalid */
+  &[data-invalid="true"] {
+    @apply status-invalid-field;
+    background-color: var(--field-focus);
+  }
+}
+
+.input-otp__slot--ghost {
+  border: 1px solid var(--border);
+  background-color: transparent;
+
+  &[data-active="true"] {
+    @apply z-10 focus-outline;
+  }
+
+  &[data-invalid="true"] {
+    border-color: var(--color-field-border-invalid, var(--danger));
+  }
+}
+
+/* Slot value */
+.input-otp__slot-value {
+  @apply text-lg leading-6 tracking-[-0.27px];
+  transform-origin: bottom center;
+}
+
+/* Caret */
+.input-otp__caret {
+  @apply absolute h-4 w-[2px] shape-pill bg-field-placeholder;
+}
+
+/* Separator */
+.input-otp__separator {
+  @apply h-[2px] w-[6px] shrink-0 shape-pill bg-separator;
+}
+
+/* Variant property definitions */
+
+.input-otp--secondary .input-otp__slot {
+  @apply shadow-none;
+  background-color: var(--input-otp-slot-bg);
+
+  --input-otp-slot-bg: var(--default);
+  --input-otp-slot-bg-hover: var(--default-hover);
+  --input-otp-slot-bg-focus: var(--default);
+
+  @media (hover: hover) {
+    &:hover:not([data-active="true"]),
+    &[data-hovered="true"]:not([data-active="true"]) {
+      background-color: var(--input-otp-slot-bg-hover);
+    }
+  }
+
+  &[data-active="true"],
+  &[data-filled="true"] {
+    background-color: var(--input-otp-slot-bg-focus);
+  }
+}
+
+/* Animations */

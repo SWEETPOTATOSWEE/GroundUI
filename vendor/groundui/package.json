@@ -1,0 +1,28 @@
+{
+  "name": "groundui-monorepo",
+  "private": true,
+  "version": "3.2.6-groundui.2",
+  "workspaces": [
+    "packages/standard",
+    "packages/styles",
+    "packages/react"
+  ],
+  "devDependencies": {
+    "@babel/core": "7.29.6",
+    "@babel/preset-react": "7.28.5",
+    "@babel/preset-typescript": "7.28.5",
+    "@rollup/plugin-babel": "6.1.0",
+    "@rollup/plugin-node-resolve": "16.0.3",
+    "@rollup/plugin-typescript": "12.3.0",
+    "@tailwindcss/cli": "4.3.3",
+    "clean-package": "2.2.0",
+    "fs-extra": "11.4.0",
+    "motion": "12.24.11",
+    "postcss": "8.5.28",
+    "rollup": "4.63.3",
+    "rollup-plugin-peer-deps-external": "2.2.4",
+    "rollup-plugin-postcss": "4.0.2",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3"
+  }
+}

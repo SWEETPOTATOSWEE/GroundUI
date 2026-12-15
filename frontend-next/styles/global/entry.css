@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@import "@groundui/styles";
+
+@config "../../tailwind.config.ts";
+
+@import "./fonts.css";
+@import "./tokens.css";
+@import "../calendar/tokens.gcal.css";
+@import "./base.css";
+@import "./ui.css";
+@import "./utilities.css";
+@import "./animations.css";
+@import "./scrollbar.css";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: "Pretendard", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Pretendard", sans-serif;
+    --font-plex: "Pretendard", sans-serif;
+    --font-mono: "Pretendard", monospace;
+    --font-landing-display: "Wanted Sans", "Pretendard", ui-sans-serif, system-ui, sans-serif;
+    --font-landing-body: "Pretendard", ui-sans-serif, system-ui, sans-serif;
+    --font-landing-serif: "Lora", Georgia, serif;
+    --font-kimm: "KIMM", "Pretendard", ui-sans-serif, system-ui, sans-serif;
+    --font-orbitron: "Orbitron", "Pretendard", ui-sans-serif, system-ui, sans-serif;
+    --font-code: "Share Tech Mono", "Pretendard", ui-monospace, monospace;
+
+    --color-white: var(--white);
+    --color-black: var(--black);
+    --color-snow: var(--snow);
+    --color-eclipse: var(--eclipse);
+
+    --color-background: var(--background);
+    --color-background-secondary: var(--background-secondary);
+    --color-background-tertiary: var(--background-tertiary);
+    --color-background-inverse: var(--background-inverse);
+    --color-foreground: var(--foreground);
+    --color-muted: var(--muted);
+
+    --color-surface: var(--surface);
+    --color-surface-foreground: var(--surface-foreground);
+    --color-surface-hover: var(--surface-hover);
+    --color-surface-secondary: var(--surface-secondary);
+    --color-surface-secondary-foreground: var(--surface-secondary-foreground);
+    --color-surface-tertiary: var(--surface-tertiary);
+    --color-surface-tertiary-foreground: var(--surface-tertiary-foreground);
+
+    --color-card: var(--surface);
+    --color-card-foreground: var(--surface-foreground);
+    --color-popover: var(--surface);
+    --color-popover-foreground: var(--surface-foreground);
+
+    --color-overlay: var(--overlay);
+    --color-overlay-foreground: var(--overlay-foreground);
+
+    --color-default: var(--default);
+    --color-default-foreground: var(--default-foreground);
+    --color-default-hover: var(--default-hover);
+    --color-popup-item-hover: var(--popup-item-hover);
+    --color-glass-popup-item-hover: var(--glass-popup-item-hover);
+    --color-default-soft: var(--default-soft);
+    --color-default-soft-foreground: var(--default-soft-foreground);
+    --color-default-soft-hover: var(--default-soft-hover);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent-hover: var(--accent-hover);
+    --color-accent-soft: var(--accent-soft);
+    --color-accent-soft-foreground: var(--accent-soft-foreground);
+    --color-accent-soft-hover: var(--accent-soft-hover);
+
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-success-hover: var(--success-hover);
+    --color-success-soft: var(--success-soft);
+    --color-success-soft-foreground: var(--success-soft-foreground);
+    --color-success-soft-hover: var(--success-soft-hover);
+
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-warning-hover: var(--warning-hover);
+    --color-warning-soft: var(--warning-soft);
+    --color-warning-soft-foreground: var(--warning-soft-foreground);
+    --color-warning-soft-hover: var(--warning-soft-hover);
+
+    --color-danger: var(--danger);
+    --color-danger-foreground: var(--danger-foreground);
+    --color-danger-hover: var(--danger-hover);
+    --color-danger-soft: var(--danger-soft);
+    --color-danger-soft-foreground: var(--danger-soft-foreground);
+    --color-danger-soft-hover: var(--danger-soft-hover);
+
+    --color-destructive: var(--danger);
+    --color-destructive-foreground: var(--danger-foreground);
+
+    --color-segment: var(--segment);
+    --color-segment-foreground: var(--segment-foreground);
+    --color-border: var(--border);
+    --color-border-secondary: var(--border-secondary);
+    --color-border-tertiary: var(--border-tertiary);
+    --color-separator: var(--separator);
+    --color-separator-secondary: var(--separator-secondary);
+    --color-separator-tertiary: var(--separator-tertiary);
+    --color-focus: var(--focus);
+    --color-link: var(--link);
+    --color-backdrop: var(--backdrop);
+
+    --color-field-bg: var(--field-background);
+    --color-field-background: var(--field-background);
+    --color-field-foreground: var(--field-foreground);
+    --color-field-placeholder: var(--field-placeholder);
+    --color-field-border: var(--field-border);
+    --color-field-hover: var(--field-hover);
+    --color-field-focus: var(--field-focus);
+    --color-field-border-hover: var(--field-border-hover);
+    --color-field-border-focus: var(--field-border-focus);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--background);
+    --color-primary-sub1: var(--primary-sub1);
+    --color-primary-sub1-low: var(--primary-sub1-low);
+    --color-primary-sub1-background: var(--primary-sub1-background);
+    --color-primary-sub2: var(--primary-sub2);
+    --color-primary-sub2-low: var(--primary-sub2-low);
+    --color-primary-sub2-background: var(--primary-sub2-background);
+    --color-primary-sub3: var(--primary-sub3);
+    --color-primary-sub3-low: var(--primary-sub3-low);
+    --color-primary-sub3-background: var(--primary-sub3-background);
+    --color-primary-hover: var(--primary-hover);
+    --color-primary-low: var(--primary-low);
+    --color-primary-background: var(--primary-background);
+
+    --color-saturday: var(--saturday);
+    --color-sunday: var(--sunday);
+    --color-priority-low: var(--priority-low);
+    --color-priority-normal: var(--priority-normal);
+    --color-priority-high: var(--priority-high);
+    --color-priority-urgent: var(--priority-urgent);
+
+    --color-gcal-default: var(--gcal-event-default);
+    --color-gcal-0: var(--gcal-event-default);
+    --color-gcal-1: var(--gcal-event-1);
+    --color-gcal-2: var(--gcal-event-2);
+    --color-gcal-3: var(--gcal-event-3);
+    --color-gcal-4: var(--gcal-event-4);
+    --color-gcal-5: var(--gcal-event-5);
+    --color-gcal-6: var(--gcal-event-6);
+    --color-gcal-7: var(--gcal-event-7);
+    --color-gcal-8: var(--gcal-event-8);
+    --color-gcal-9: var(--gcal-event-9);
+    --color-gcal-10: var(--gcal-event-10);
+    --color-gcal-11: var(--gcal-event-11);
+}

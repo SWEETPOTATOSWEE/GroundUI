@@ -1,0 +1,14 @@
+{
+  "version": "3.3.0",
+  "upstreams": {
+    "groundui": {
+      "url": "https://github.com/groundui-inc/groundui.git",
+      "tag": "v3.2.6",
+      "commit": "e385ac202b2cdb94b1bf6fa76d32c31c8259cc5e"
+    }
+  },
+  "roots": [
+    "styles",
+    "react"
+  ]
+}

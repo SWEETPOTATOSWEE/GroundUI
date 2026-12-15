@@ -1,0 +1,245 @@
+/* ============================================================================
+   Popover Animations
+   ========================================================================= */
+
+.popover-surface {
+  border-radius: calc(var(--shape-radius-overlay) * var(--shape-fallback-radius-scale));
+  corner-shape: var(--shape-rendered-corner-shape, round);
+  --shape-engine-kind: squircle;
+}
+
+.popover-animate {
+  --popover-origin-x: center;
+  --popover-origin-y: top;
+  --popover-translate-x: 0px;
+  --popover-translate-y: calc(var(--popover-translate) * -1);
+  transform-origin: var(--popover-origin-x) var(--popover-origin-y);
+  animation:
+    popover-in var(--popover-duration-in) var(--popover-ease-in) both,
+    popover-fade-in var(--popover-duration-in) ease both;
+}
+
+/* Popover Side Positioning */
+.popover-animate[data-side="bottom"] {
+  --popover-origin-y: top;
+  --popover-translate-x: 0px;
+  --popover-translate-y: calc(var(--popover-translate) * -1);
+}
+
+.popover-animate[data-side="top"] {
+  --popover-origin-y: bottom;
+  --popover-translate-x: 0px;
+  --popover-translate-y: var(--popover-translate);
+}
+
+.popover-animate[data-side="left"] {
+  --popover-origin-x: right;
+  --popover-origin-y: center;
+  --popover-translate-x: var(--popover-translate);
+  --popover-translate-y: 0px;
+}
+
+.popover-animate[data-side="right"] {
+  --popover-origin-x: left;
+  --popover-origin-y: center;
+  --popover-translate-x: calc(var(--popover-translate) * -1);
+  --popover-translate-y: 0px;
+}
+
+/* Popover Alignment */
+.popover-animate[data-side="bottom"][data-align="start"],
+.popover-animate[data-side="top"][data-align="start"] {
+  --popover-origin-x: left;
+}
+
+.popover-animate[data-side="bottom"][data-align="end"],
+.popover-animate[data-side="top"][data-align="end"] {
+  --popover-origin-x: right;
+}
+
+.popover-animate[data-side="left"][data-align="start"],
+.popover-animate[data-side="right"][data-align="start"] {
+  --popover-origin-y: top;
+}
+
+.popover-animate[data-side="left"][data-align="end"],
+.popover-animate[data-side="right"][data-align="end"] {
+  --popover-origin-y: bottom;
+}
+
+/* Popover Close Animation */
+.popover-animate.is-closing {
+  animation:
+    popover-out var(--popover-duration-out) var(--popover-ease-out) both,
+    popover-fade-out var(--popover-duration-out) ease both;
+  pointer-events: none;
+}
+
+.popup-select-open {
+  animation:
+    popup-select-open-transform
+      var(--popup-select-open-duration, 300ms)
+      var(--popup-select-open-easing, cubic-bezier(0.18, 0.89, 0.32, 1.25))
+      both,
+    popup-select-open-fade
+      var(--popup-select-open-opacity-duration, var(--popup-select-open-duration, 300ms))
+      var(--popup-select-open-opacity-easing, var(--popup-select-open-easing, cubic-bezier(0.18, 0.89, 0.32, 1.25)))
+      both;
+}
+
+/* ============================================================================
+   Keyframe Animations
+   ========================================================================= */
+
+@keyframes popover-in {
+  from {
+    transform: translate(var(--popover-translate-x), var(--popover-translate-y))
+      scale(var(--popover-scale));
+  }
+  to {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes popover-out {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(var(--popover-translate-x), var(--popover-translate-y))
+      scale(var(--popover-scale));
+  }
+}
+
+@keyframes popup-select-open-transform {
+  from {
+    transform: translate3d(
+      var(--popup-select-open-offset-x),
+      calc(var(--popup-select-open-offset-y) * -1),
+      0
+    ) scale(0);
+  }
+  to {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+}
+
+@keyframes popup-select-open-fade {
+  from {
+    opacity: var(--popup-select-open-from-opacity, 0);
+  }
+  to {
+    opacity: var(--popup-select-open-to-opacity, 1);
+  }
+}
+
+@keyframes popover-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popover-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ai-assistant-streaming-fade {
+  from {
+    opacity: var(--ai-assistant-streaming-initial-opacity, 0);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes view-indicator-pulse {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.8);
+  }
+}
+
+/* Animation Classes */
+.animate-fade-up {
+  animation: fade-up 0.7s ease forwards;
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.view-indicator-pulse {
+  transform-origin: center;
+  animation: view-indicator-pulse 220ms ease-out;
+}
+
+/* ============================================================================
+   Global Fade Animation (Shared with Modal Open & Surface Transitions)
+   ========================================================================= */
+
+:root {
+  --global-fade-duration: 0.2s;
+  --global-fade-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html[data-low-spec="true"] {
+  --global-fade-duration: 0s;
+}
+
+@keyframes global-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes global-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.animate-global-fade-in {
+  animation: global-fade-in var(--global-fade-duration) var(--global-fade-easing) both;
+}
+
+.animate-global-fade-out {
+  animation: global-fade-out var(--global-fade-duration) var(--global-fade-easing) both;
+}

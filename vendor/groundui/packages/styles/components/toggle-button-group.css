@@ -1,0 +1,122 @@
+/* ==========================================================================
+   ToggleButtonGroup - Groups multiple ToggleButtons into a unified control
+   ========================================================================== */
+
+/* Base styles */
+.toggle-button-group {
+  @apply inline-flex h-auto w-fit items-center justify-center gap-0;
+}
+
+/* ==========================================================================
+   Orientation variants
+   ========================================================================== */
+
+.toggle-button-group--horizontal {
+  @apply flex-row;
+}
+
+.toggle-button-group--vertical {
+  @apply flex-col;
+}
+
+/* ==========================================================================
+   Full width modifier
+   ========================================================================== */
+
+.toggle-button-group--full-width {
+  @apply w-full;
+}
+
+/* ==========================================================================
+   Attached mode (default) - buttons connected with dividers
+   ========================================================================== */
+
+/* Remove border radius from all toggle buttons in attached group */
+.toggle-button-group .groundui-toggle-button {
+  @apply shape-none;
+}
+
+/* Apply border radius to first button (start edge) */
+.toggle-button-group--horizontal .groundui-toggle-button:first-child {
+  @apply shape-pill shape-edge-inline-start;
+}
+
+/* Apply border radius to last button (end edge) */
+.toggle-button-group--horizontal .groundui-toggle-button:last-child {
+  @apply shape-pill shape-edge-inline-end;
+}
+
+/* If only one button, apply both rounded edges */
+.toggle-button-group--horizontal .groundui-toggle-button:first-child:last-child {
+  @apply shape-squircle shape-radius-control-lg;
+}
+
+/* Apply border radius to first button (top edge) in vertical */
+.toggle-button-group--vertical .groundui-toggle-button:first-child {
+  @apply shape-pill shape-edge-block-start;
+}
+
+/* Apply border radius to last button (bottom edge) in vertical */
+.toggle-button-group--vertical .groundui-toggle-button:last-child {
+  @apply shape-pill shape-edge-block-end;
+}
+
+/* If only one button in vertical, apply all rounded edges */
+.toggle-button-group--vertical .groundui-toggle-button:first-child:last-child {
+  @apply shape-squircle shape-radius-control-lg;
+}
+
+/* Remove scale transform on active/pressed state for buttons in group */
+.toggle-button-group .groundui-toggle-button:active,
+.toggle-button-group .groundui-toggle-button[data-pressed="true"] {
+  transform: none;
+}
+
+/* Full width: stretch each toggle button */
+.toggle-button-group--full-width .groundui-toggle-button {
+  @apply flex-1;
+}
+
+/* ==========================================================================
+   Separator (compound component)
+   ========================================================================== */
+
+.toggle-button-group__separator {
+  @apply shape-squircle shape-radius-compact bg-current opacity-15;
+  position: absolute;
+  pointer-events: none;
+
+  /* Horizontal orientation - vertical divider */
+  .toggle-button-group--horizontal & {
+    inset-inline-start: -1px;
+    top: 25%;
+    width: 1px;
+    height: 50%;
+  }
+
+  /* Vertical orientation - horizontal divider */
+  .toggle-button-group--vertical & {
+    inset-inline-start: 25%;
+    top: -1px;
+    width: 50%;
+    height: 1px;
+  }
+}
+
+/* ==========================================================================
+   Detached mode - buttons separated with gaps
+   ========================================================================== */
+
+.toggle-button-group--detached {
+  @apply gap-1;
+}
+
+/* Restore border radius in detached mode */
+.toggle-button-group--detached .groundui-toggle-button {
+  @apply shape-squircle shape-radius-control-lg;
+}
+
+/* Hide separators in detached mode */
+.toggle-button-group--detached .toggle-button-group__separator {
+  display: none;
+}

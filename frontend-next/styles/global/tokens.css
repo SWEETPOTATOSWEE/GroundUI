@@ -1,0 +1,29 @@
+/* ============================================================================
+   Design Tokens
+   ========================================================================= */
+
+:root {
+  /* CSS superellipse() is base-2: K=log2(3) yields the system's Lamé exponent n=3. */
+  --shape-curve-squircle: superellipse(1.584963);
+
+  /* Component Variables */
+  --icon-size: 18px;
+  --control-h: 34px;
+
+  /* Popover Variables */
+  --popover-radius: 1.25rem;
+  --popover-scale: 0.8;
+  --popover-translate: 12px;
+  --popover-duration-in: 120ms;
+  --popover-duration-out: 100ms;
+  --popover-ease-in: cubic-bezier(0, 0, 0.2, 1);
+  --popover-ease-out: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Segmented Control Variables */
+  --seg-ease: cubic-bezier(0.43, 0.66, 0.34, 1.3);
+  --seg-duration: 300ms;
+  --seg-inset: 0.25rem;
+  --seg-pad: 0.5rem;
+
+  /* Theme color tokens are injected from app/lib/brandTokens.ts. */
+}
